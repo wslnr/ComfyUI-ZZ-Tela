@@ -293,17 +293,20 @@ def video_frames_output(path):
     import torch
 
     images = []
-    with av.open(str(path)) as container:
-        stream = container.streams.video[0]
-        rate = stream.average_rate or stream.base_rate
-        fps = float(rate) if rate is not None else 24.0
-        for frame in container.decode(stream):
-            model_management.throw_exception_if_processing_interrupted()
-            pixels = frame.to_ndarray(format="rgb24")
-            images.append(torch.from_numpy(np.array(pixels, copy=True)).float().div_(255))
-    if not images:
-        raise RuntimeError("Tela Viggle Remake returned a video with no decodable frames.")
-    return io.NodeOutput(torch.stack(images), fps)
+    try:
+        with av.open(str(path)) as container:
+            stream = container.streams.video[0]
+            rate = stream.average_rate or stream.base_rate
+            fps = float(rate) if rate is not None else 24.0
+            for frame in container.decode(stream):
+                model_management.throw_exception_if_processing_interrupted()
+                pixels = frame.to_ndarray(format="rgb24")
+                images.append(torch.from_numpy(np.array(pixels, copy=True)).float().div_(255))
+        if not images:
+            raise RuntimeError("Tela Viggle Remake returned a video with no decodable frames.")
+        return io.NodeOutput(torch.stack(images), fps)
+    finally:
+        Path(path).unlink(missing_ok=True)
 
 def video_output(path):
     from comfy_api.latest import InputImpl
