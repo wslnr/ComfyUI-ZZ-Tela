@@ -18,7 +18,7 @@ MISSING_CHECKPOINT = "(add a MiniMax H3 video checkpoint)"
 ENCODER = "qwen3vl_32b_minimax_h3_int8_convrot.safetensors"
 VIDEO_VAE = "minimax_h3_video_vae_int8_convrot.safetensors"
 AUDIO_VAE = "minimax_h3_audio_vae_fp32.safetensors"
-TelaLoRAStack = io.Custom("MIE_TELA_LORA_STACK")
+TelaLoRAStack = io.Custom("ZZ_TELA_LORA_STACK")
 
 SAMPLER_MODEL_FIELDS = {
     "checkpoint": "diffusion_models", "text_encoder": "text_encoders",
