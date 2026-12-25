@@ -340,14 +340,14 @@ class RuntimeNodeTest(unittest.TestCase):
                 side_effect=lambda key: [host_path.normpath(categories[key])],
             ):
                 graph = {
-                    "1": {"class_type": "MieTelaFL2VASampler", "inputs": {
+                    "1": {"class_type": "ZZTelaFL2VASampler", "inputs": {
                         "checkpoint": saved_path.normpath(categories["diffusion_models"]),
                     }},
-                    "2": {"class_type": "MieTelaAddLoRA", "inputs": {"lora": saved_path.normpath(categories["loras"])}},
+                    "2": {"class_type": "ZZTelaAddLoRA", "inputs": {"lora": saved_path.normpath(categories["loras"])}},
                     "3": {"class_type": "LatentUpscaleModelLoader", "inputs": {
                         "model_name": saved_path.normpath(categories["latent_upscale_models"]),
                     }},
-                    "4": {"class_type": "MieTelaAddLoRA", "inputs": {"lora": "Different/adapter.safetensors"}},
+                    "4": {"class_type": "ZZTelaAddLoRA", "inputs": {"lora": "Different/adapter.safetensors"}},
                 }
                 data = {"prompt": graph}
                 self.assertIs(nodes.normalize_prompt_model_paths(data), data)
