@@ -1,7 +1,7 @@
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
 
-const TYPE = "MieTelaLoadLatentFromOutput";
+const TYPE = "ZZTelaLoadLatentFromOutput";
 
 async function refresh(node) {
     const response = await api.fetchApi("/object_info/" + TYPE, { cache: "no-store" });
@@ -22,7 +22,7 @@ async function refresh(node) {
 }
 
 app.registerExtension({
-    name: "Mie.Tela.OutputLatent",
+    name: "ZZ.Tela.OutputLatent",
     beforeRegisterNodeDef(nodeType, nodeData) {
         if (nodeData.name !== TYPE) return;
         const created = nodeType.prototype.onNodeCreated;
