@@ -65,7 +65,7 @@ function fileSummary(node) {
         return name === null ? "Linked input" : counts === null ? "Unavailable" : "Reading…";
     }
     const summary = {
-        type: "mie_refmod_summary", name: "refmod_summary", serialize: false, options: { serialize: false },
+        type: "zz_tela_refmod_summary", name: "refmod_summary", serialize: false, options: { serialize: false },
         computeSize: () => [250, selected.length > 1 ? 42 + selected.length * 20 : 22],
         draw,
     };
