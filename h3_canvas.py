@@ -161,7 +161,7 @@ class TelaH3Canvas(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaH3Canvas", display_name="Tela H3 Canvas 🐑", category="Mie/Tela",
+            node_id="ZZTelaH3Canvas", display_name="Tela H3 Canvas 🐑", category="ZZ/Tela",
             description="Pixel editing for H3 Image and V2 video samplers. Outputs are composited frames, not latents.",
             inputs=[
                 io.MultiType.Input("source", types=[io.Video, io.Image], tooltip="One image or 24 fps frames. Match the mask size."),
