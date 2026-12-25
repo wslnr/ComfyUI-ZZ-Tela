@@ -71,7 +71,7 @@ class TelaIdeogramImage(TelaRuntimeNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaIdeogramImage", display_name="Tela Ideogram Image 🐑", category="Mie/Tela",
+            node_id="ZZTelaIdeogramImage", display_name="Tela Ideogram Image 🐑", category="ZZ/Tela",
             is_deprecated=True,
             description="Ideogram 4.6 dev. Generate an image, edit one picture or combine multiple references.",
             inputs=[
