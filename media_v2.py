@@ -1,5 +1,8 @@
 """Composable MIE_TELA_OPTIONS for file-based renders. No extra socket types."""
 
+import math
+from types import SimpleNamespace
+
 from comfy_api.latest import io
 
 from .ideogram_node import TelaIdeogramImage
@@ -199,20 +202,91 @@ class TelaViggleRemakeV2(MediaRender):
     source = TelaViggleRemake
     config = TelaViggleOptions
 
+class _ImageSequenceVideo:
+    """Video-compatible adapter for an IMAGE batch and its declared frame rate."""
+
+    def __init__(self, images, fps):
+        self._components = SimpleNamespace(images=images, frame_rate=fps, audio=None)
+
+    def get_components(self):
+        return self._components
+
+    def get_dimensions(self):
+        return int(self._components.images.shape[2]), int(self._components.images.shape[1])
+
+
+class TelaViggleRemakeV2ZZ(MediaRender):
+    title = "Tela Viggle Remake V2 zz"
+    source = TelaViggleRemake
+    config = TelaViggleOptions
+
     @classmethod
-    def execute(cls, options, **inputs):
-        kind, model = options.get("media", (None, None))
-        if kind == cls.config.node_id and model.get("pins"):
+    def define_schema(cls):
+        base = cls.source.define_schema()
+        inputs = [p for p in base.inputs
+                  if p.id not in cls.config.fields and p.id not in ("video", "frames", "vram_budget")]
+        return io.Schema(
+            node_id="MieTelaViggleRemakeV2ZZ",
+            display_name="Tela Viggle Remake V2 zz",
+            category=base.category,
+            description=("Viggle Remake from an IMAGE frame batch. The input frame count is trimmed "
+                         "to the nearest valid 17k+5 length. Current Tela H3 Runtime requires 24 FPS. "
+                         "Requests Tela native RGB frame output (after VAE decode, before video encoding) "
+                         "and returns the frames as an IMAGE batch. Requires Tela frame-output protocol v1."),
+            not_idempotent=base.not_idempotent,
+            inputs=[
+                TelaOptions.Input("options", tooltip=f"Connect {cls.config.title}."),
+                io.Image.Input("guide_frames", tooltip="IMAGE batch [F,H,W,C]. Trailing frames are trimmed to a valid 17k+5 length."),
+                io.Float.Input("fps", default=24.0, min=1.0, max=120.0, step=0.1,
+                               tooltip="Source frame rate. Current Tela H3 Runtime accepts 24 FPS only."),
+                *inputs,
+            ],
+            outputs=[io.Image.Output("images"), io.Float.Output("fps")],
+        )
+
+    @classmethod
+    def execute(cls, options, guide_frames, fps=24.0, **inputs):
+        if guide_frames is None or not hasattr(guide_frames, "shape") or len(guide_frames.shape) != 4:
+            raise ValueError("guide_frames must be a ComfyUI IMAGE batch with shape [F, H, W, C].")
+        frame_count, height, width, channels = map(int, guide_frames.shape)
+        if frame_count < 5 or height < 1 or width < 1 or channels not in (3, 4):
+            raise ValueError("guide_frames must contain at least 5 RGB/RGBA frames with non-empty dimensions.")
+        try:
+            fps = float(fps)
+        except (TypeError, ValueError):
+            raise ValueError("FPS must be a positive number.") from None
+        if not math.isfinite(fps) or fps <= 0:
+            raise ValueError("FPS must be a positive finite number.")
+        if not math.isclose(fps, 24.0, rel_tol=0.0, abs_tol=1e-6):
+            raise ValueError("The current Tela H3 Runtime requires 24 FPS. Non-24 FPS input is not supported yet.")
+
+        valid_frames = 17 * ((frame_count - 5) // 17) + 5
+        guide_frames = guide_frames[:valid_frames]
+        settings = dict(options or {})
+        kind, model = settings.pop("media", (None, None))
+        if kind != cls.config.node_id or not isinstance(model, dict):
+            raise ValueError(f"Connect {cls.config.title} to {cls.title}.")
+        if not model.keys() <= cls.config.fields:
+            raise ValueError(f"Invalid fields in {cls.config.title}.")
+
+        if model.get("pins"):
             pins = model["pins"].lower().replace(",", " ").split()
             pictures = inputs.get("reference_images") or {}
             count = sum(len(batch) for batch in pictures.values() if batch is not None)
-            frames = inputs.get("frames", 0)
             if len(pins) > count:
                 raise ValueError(f"Picture {count + 1} has no reference image. Reduce Picture Count to {count} "
                                  "or connect more images.")
             for index, pin in enumerate(pins):
                 if pin in ("none", "off", "-", "x"):
                     continue
-                if not (pin.isascii() and pin.isdecimal()) or (frames and int(pin) >= frames):
-                    raise ValueError(f"Choose a valid zero-based frame for picture {index + 1}.")
-        return super().execute(options, **inputs)
+                if not (pin.isascii() and pin.isdecimal()) or int(pin) >= valid_frames:
+                    raise ValueError(f"Choose a valid zero-based frame for picture {index + 1}; "
+                                     f"the effective guide length is {valid_frames} frames.")
+
+        default = "auto"
+        budget = effective_vram_budget(settings.pop("vram_budget", default),
+                                       settings.pop("custom_vram_budget", ""))
+        inputs["video"] = _ImageSequenceVideo(guide_frames, fps)
+        inputs["frames"] = valid_frames
+        return cls.source.execute(**model, **inputs, vram_budget=budget,
+                                  runtime_options=settings, output_frames=True)

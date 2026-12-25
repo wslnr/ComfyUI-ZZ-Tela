@@ -759,7 +759,7 @@ def _read_live_preview(preview_file, last_sequence, current, on_progress, on_med
 def run_output_process(
     command, output: Path, check_interrupted, description: str,
     *, progress_file: Path | None = None, preview_file: Path | None = None, on_progress=None, on_media=None,
-    env=None, cwd=None,
+    env=None, cwd=None, output_kind="file",
 ) -> None:
     log_path = output.with_suffix(".log")
     check_interrupted()
@@ -787,7 +787,9 @@ def run_output_process(
                 _terminate_process_tree(process)
 
     _emit_tela_summary(log_path)
-    if process.returncode or not output.is_file() or not output.stat().st_size:
+    output_ok = (output.is_dir() and any(item.is_file() and item.stat().st_size for item in output.iterdir())
+                 if output_kind == "directory" else output.is_file() and output.stat().st_size > 0)
+    if process.returncode or not output_ok:
         with log_path.open("rb") as log:
             log.seek(max(0, log_path.stat().st_size - 8192))
             tail = log.read().decode("utf-8", errors="replace")
