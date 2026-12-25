@@ -1,13 +1,13 @@
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
 
-const SAMPLERS = new Set(["MieTelaFL2VASampler", "MieTelaRef2VASampler"]);
-const V2_SAMPLERS = new Set(["MieTelaFL2VASamplerV2", "MieTelaRef2VASamplerV2", "MieTelaSegmentSamplerV1"]);
+const SAMPLERS = new Set(["ZZTelaFL2VASampler", "ZZTelaRef2VASampler"]);
+const V2_SAMPLERS = new Set(["ZZTelaFL2VASamplerV2", "ZZTelaRef2VASamplerV2", "ZZTelaSegmentSamplerV1"]);
 const TELA_WEIGHT_NODES = new Set([
-    "MieTelaIdeogramImage", "MieTelaViggleRemake", "MieTelaCreateRefMod",
-    "MieTelaIdeogramOptions", "MieTelaViggleOptions", "MieTelaH3ImageOptions",
-    ...SAMPLERS, "MieTelaH3Sampler", "MieTelaPikaLatent", "MieTelaRefineLatent",
-    "MieTelaRender", "MieTelaAddLoRA", "MieTelaRefModOptions", "MieTelaH3Models", "MieTelaImage", "MieTelaRefVSRSettings",
+    "ZZTelaIdeogramImage", "ZZTelaViggleRemake", "ZZTelaCreateRefMod",
+    "ZZTelaIdeogramOptions", "ZZTelaViggleOptions", "ZZTelaH3ImageOptions",
+    ...SAMPLERS, "ZZTelaH3Sampler", "ZZTelaPikaLatent", "ZZTelaRefineLatent",
+    "ZZTelaRender", "ZZTelaAddLoRA", "ZZTelaRefModOptions", "ZZTelaH3Models", "ZZTelaImage", "ZZTelaRefVSRSettings",
 ]);
 const TELA_WEIGHTS = new Set(["checkpoint", "text_encoder", "plato_key", "video_vae", "audio_vae", "image_vae", "vae", "lora", "refmod", "upscale_model"]);
 const PREVIEW_CONTROLS = ["preview_interval", "preview_size", "preview_frames", "preview_fps", "preview_decoder"];
@@ -38,7 +38,7 @@ function previewNode(id) {
 }
 
 app.registerExtension({
-    name: "Mie.TelaSamplerSteps",
+    name: "ZZ.TelaSamplerSteps",
     setup() {
         const visiblePanels = new Set();
         api.addEventListener("execution_start", () => {
@@ -50,7 +50,7 @@ app.registerExtension({
         });
         api.addEventListener("mie_tela_live_preview", ({ detail }) => {
             const node = previewNode(detail.node_id);
-            if (node?.type !== "MieTelaImageV2" && !V2_SAMPLERS.has(node?.type) &&
+            if (node?.type !== "ZZTelaImageV2" && !V2_SAMPLERS.has(node?.type) &&
                 (!SAMPLERS.has(node?.type) || !node.widgets?.find(w => w.name === "live_preview")?.value)) return;
             if (detail.mime !== "image/webp" && detail.mime !== "image/jpeg") return;
             let panel = previewPanels.get(node);
@@ -70,7 +70,7 @@ app.registerExtension({
         });
     },
     loadedGraphNode(node) {
-        if (node.type !== "MieTelaRuntimeSettings" && !SAMPLERS.has(node.type)) return;
+        if (node.type !== "ZZTelaRuntimeSettings" && !SAMPLERS.has(node.type)) return;
         const policy = node.widgets?.find(w => w.name === "residency_policy");
         if (policy?.value === "Follow Server Default") policy.value = "Automatic";
     },
@@ -94,7 +94,7 @@ app.registerExtension({
     },
     beforeConfigureGraph(graphData) {
         for (const node of graphData.nodes ?? []) {
-            if (node.type === "MieTelaImage") {
+            if (node.type === "ZZTelaImage") {
                 const values = node.widgets_values;
                 // Older graphs stored width at index 4 and either omitted Video VAE or put it last.
                 if (Array.isArray(values) && typeof values[4] === "number") {
@@ -128,7 +128,7 @@ app.registerExtension({
         }
     },
     beforeRegisterNodeDef(nodeType, nodeData) {
-        if (["MieTelaNativeUpscaleSettings", "MieTelaSpectralSettings"].includes(nodeData.name)) {
+        if (["ZZTelaNativeUpscaleSettings", "ZZTelaSpectralSettings"].includes(nodeData.name)) {
             const created = nodeType.prototype.onNodeCreated;
             nodeType.prototype.onNodeCreated = function (...args) {
                 const result = created?.apply(this, args);
@@ -167,7 +167,7 @@ app.registerExtension({
             };
             return;
         }
-        if (nodeData.name === "MieTelaImage") {
+        if (nodeData.name === "ZZTelaImage") {
             const created = nodeType.prototype.onNodeCreated;
             nodeType.prototype.onNodeCreated = function (...args) {
                 const result = created?.apply(this, args);
@@ -183,7 +183,7 @@ app.registerExtension({
             return;
         }
         if (!SAMPLERS.has(nodeData.name) && !V2_SAMPLERS.has(nodeData.name) &&
-            nodeData.name !== "MieTelaPreviewSettings") return;
+            nodeData.name !== "ZZTelaPreviewSettings") return;
 
         const onNodeCreated = nodeType.prototype.onNodeCreated;
         nodeType.prototype.onNodeCreated = function (...args) {
