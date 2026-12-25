@@ -656,7 +656,26 @@ def install_runtime(runtime_root, release, *, offline_archive=None, offline_only
         print("[Mie-Tela] SHA-256 verified. Extracting Tela runtime.", flush=True)
         if on_progress:
             on_progress({"event": "progress", "phase": "extract"})
-        extract_archive(archive, staged, on_progress)
+        try:
+            extract_archive(archive, staged, on_progress)
+        except zipfile.BadZipFile as error:
+            try:
+                actual_sha256 = archive_sha256(archive)
+            except OSError as hash_error:
+                raise RuntimeError(
+                    f"Tela ZIP CRC validation failed for {archive.name}: {error}. "
+                    f"The archive could not be re-hashed after the failure: {hash_error}"
+                ) from error
+            if actual_sha256 != release["sha256"]:
+                raise RuntimeError(
+                    f"Tela ZIP changed during installation: CRC validation failed for {archive.name} "
+                    f"({error}); expected SHA-256 {release['sha256']}, got {actual_sha256}."
+                ) from error
+            raise RuntimeError(
+                f"Tela ZIP CRC validation failed for {archive.name}: {error}. "
+                "The archive SHA-256 still matches the approved release, so the ZIP bytes "
+                "did not change between checksum verification and the CRC failure."
+            ) from error
         if not is_complete(staged, required):
             raise RuntimeError("The verified Tela archive is missing required runtime or tokenizer files.")
         if verify is not None:
