@@ -795,11 +795,25 @@ def verify_runtime(staged, release):
         help_result = subprocess.run([str(exe), "--help"], **options)
     except (OSError, ValueError, subprocess.TimeoutExpired) as error:
         raise RuntimeError(f"Could not verify Tela {release['version']}: {error}") from error
-    version = re.fullmatch(r"sfumato tela (\S+) \(abi v(\d+)\)", cli.stdout.strip())
-    if cli.returncode or not version or (f"v{version[1]}", int(version[2])) != (release["version"], abi):
-        raise RuntimeError("The Tela executable version or ABI does not match the downloaded release and library.")
+    if cli.returncode:
+        detail = cli.stderr.strip() or cli.stdout.strip() or f"exit code {cli.returncode}"
+        raise RuntimeError(f"Tela executable --version failed: {detail}")
+    version = re.fullmatch(r"sfumato tela (\\S+) \\(abi v(\\d+)\\)", cli.stdout.strip())
+    if not version:
+        raise RuntimeError(f"Tela executable returned an unrecognized --version response: {cli.stdout.strip()!r}")
+    cli_version, cli_abi = version[1], int(version[2])
+    # Release tags may carry a build suffix (for example -frames.1) that is
+    # intentionally not embedded in TELA_VERSION at compile time.
+    if version_key(f"v{cli_version}") != version_key(release["version"]):
+        raise RuntimeError(
+            f"Tela executable version {cli_version} does not match release {release['version']}."
+        )
+    if cli_abi != abi:
+        raise RuntimeError(
+            f"Tela executable reports H3 ABI {cli_abi}, but its native library reports ABI {abi}."
+        )
     if abi != release.get("abi", abi):
-        raise RuntimeError(f"Tela {release['version']} reported H3 ABI {abi}. The approved ABI is {release['abi']}.")
+        raise RuntimeError(f"Tela {release['version']} reports H3 ABI {abi}. The approved ABI is {release['abi']}.")
     help_text = help_result.stdout + help_result.stderr
     required = ("render --request", "--first-frame", "--last-frame", "--audio", "--lora", "--quant", "--vram-budget", "--window-frames")
     missing = [option for option in required if option not in help_text]
