@@ -65,7 +65,7 @@ class TelaCreateRefMod(TelaRuntimeNode):
     def define_schema(cls):
         vaes = [SELECT_VAE, *folder_paths.get_filename_list("vae")]
         return io.Schema(
-            node_id="MieTelaCreateRefMod", display_name="Tela Create RefMod 🐑", category=CATEGORY,
+            node_id="ZZTelaCreateRefMod", display_name="Tela Create RefMod 🐑", category=CATEGORY,
             description="Save an H3 reference in models/refmods and optionally connect options to Ref2VA.",
             is_output_node=True,
             inputs=[
