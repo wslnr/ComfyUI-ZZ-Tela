@@ -30,14 +30,14 @@ class MediaOptions(io.ComfyNode):
 
 
 class TelaIdeogramOptions(MediaOptions):
-    node_id = "MieTelaIdeogramOptions"
+    node_id = "ZZTelaIdeogramOptions"
     title = "Tela Ideogram Options"
     source = TelaIdeogramImage
     fields = {"checkpoint", "text_encoder", "vae", "snapback", "lora_stack"}
 
 
 class TelaH3ImageOptions(MediaOptions):
-    node_id = "MieTelaH3ImageOptions"
+    node_id = "ZZTelaH3ImageOptions"
     title = "Tela H3 Image Options"
     source = TelaImage
     fields = {"checkpoint", "text_encoder", "video_vae", "image_vae", "lora_stack", "plato_key"}
@@ -50,7 +50,7 @@ class TelaH3ImageOptions(MediaOptions):
 
 
 class TelaViggleOptions(MediaOptions):
-    node_id = "MieTelaViggleOptions"
+    node_id = "ZZTelaViggleOptions"
     title = "Tela Viggle Options"
     source = TelaViggleRemake
     fields = {"checkpoint", "text_encoder", "video_vae", "audio_vae", "task_type", "pins", "knots"}
@@ -78,7 +78,7 @@ class TelaViggleOptions(MediaOptions):
 
 
 class TelaUpscalerOptions(MediaOptions):
-    node_id = "MieTelaUpscalerOptions"
+    node_id = "ZZTelaUpscalerOptions"
     title = "Tela Upscaler Options"
     source = TelaImageUpscaler
     fields = {"upscaler", "decoder", "scale", "quant", "seed", "family"}
@@ -91,7 +91,7 @@ class TelaUpscalerOptions(MediaOptions):
 
 
 class TelaUpscalerOptionsV2(TelaUpscalerOptions):
-    node_id = "MieTelaUpscalerOptionsV2"
+    node_id = "ZZTelaUpscalerOptionsV2"
 
     @classmethod
     def define_schema(cls):
@@ -143,7 +143,7 @@ class TelaIdeogramCanvasV2(TelaIdeogramImageV2):
     def define_schema(cls):
         from .cli_media import pictures_input
         return io.Schema(
-            node_id="MieTelaIdeogramCanvasV2", display_name=cls.title + " V2 🐑", category="Mie/Tela",
+            node_id="ZZTelaIdeogramCanvasV2", display_name=cls.title + " V2 🐑", category="ZZ/Tela",
             description="Use the canvas size for Ideogram 4.6 img2img. Connect a mask for local edits.",
             inputs=[
                 TelaOptions.Input("options", tooltip="Connect Tela Ideogram Options."),
@@ -226,7 +226,7 @@ class TelaViggleRemakeV2ZZ(MediaRender):
         inputs = [p for p in base.inputs
                   if p.id not in cls.config.fields and p.id not in ("video", "frames", "vram_budget")]
         return io.Schema(
-            node_id="MieTelaViggleRemakeV2ZZ",
+            node_id="ZZTelaViggleRemakeV2ZZ",
             display_name="Tela Viggle Remake V2 zz",
             category=base.category,
             description=("Viggle Remake from an IMAGE frame batch. The input frame count is trimmed "
