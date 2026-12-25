@@ -1,6 +1,6 @@
 import { app } from "../../scripts/app.js";
 
-const viggle = new Set(["MieTelaViggleRemake", "MieTelaViggleRemakeV2"]);
+const viggle = new Set(["ZZTelaViggleRemake", "ZZTelaViggleRemakeV2"]);
 const modes = new Set(["Megapixels", "Match Source", "Custom"]);
 
 // Keep every published input in place. Only change which widgets are visible.
@@ -40,7 +40,7 @@ function setupSize(node, isViggle) {
 function upgradeControls(node) {
     const v = node.widgets_values;
     if (!Array.isArray(v)) return;
-    if (node.type === "MieTelaIdeogramImageV2") {
+    if (node.type === "ZZTelaIdeogramImageV2") {
         if (v.length === 5 && v[1] === "match first picture") v.splice(2, 0, 1024, 1024);
         if (v.length === 7) {
             const [prompt, size_mode, width, height, steps, seed, control_after_generate] = v;
@@ -84,7 +84,7 @@ function upgradeControls(node) {
 }
 
 app.registerExtension({
-    name: "Mie.TelaStructuredInputs",
+    name: "ZZ.TelaStructuredInputs",
     beforeConfigureGraph(graph) {
         for (const node of graph.nodes ?? []) upgradeControls(node);
         for (const subgraph of graph.definitions?.subgraphs ?? []) {
@@ -93,7 +93,7 @@ app.registerExtension({
     },
     beforeRegisterNodeDef(nodeType, nodeData) {
         const isViggle = viggle.has(nodeData.name);
-        if (!isViggle && nodeData.name !== "MieTelaIdeogramImageV2") return;
+        if (!isViggle && nodeData.name !== "ZZTelaIdeogramImageV2") return;
         const created = nodeType.prototype.onNodeCreated;
         nodeType.prototype.onNodeCreated = function (...args) {
             const result = created?.apply(this, args);
