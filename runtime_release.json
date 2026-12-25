@@ -7,7 +7,7 @@
       "cuda": "cu134",
       "name": "tela-windows-x86_64-cu134.zip",
       "url": "https://github.com/wslnr/tela/releases/download/v0.5.27/tela-windows-x86_64-cu134.zip",
-      "sha256": "3f5fd73c5ff6497f96c510b9f4ccc4ca64b87a5302b628ecf744cb1626733f1a"
+      "sha256": "b829d939aa7fcb9f8e39b03b9f1321c36a2ba7f4ab98a047d3039ca1aa70b1a8"
     },
     {
       "version": "v0.5.26",
