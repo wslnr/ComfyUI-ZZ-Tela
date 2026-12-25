@@ -46,7 +46,7 @@
         },
         {
           "name": "stack",
-          "type": "MIE_TELA_LORA_STACK",
+          "type": "ZZ_TELA_LORA_STACK",
           "link": null,
           "shape": 7
         }
@@ -54,7 +54,7 @@
       "outputs": [
         {
           "name": "stack",
-          "type": "MIE_TELA_LORA_STACK",
+          "type": "ZZ_TELA_LORA_STACK",
           "links": [
             1
           ],
@@ -127,7 +127,7 @@
         },
         {
           "name": "lora_stack",
-          "type": "MIE_TELA_LORA_STACK",
+          "type": "ZZ_TELA_LORA_STACK",
           "link": 1,
           "shape": 7
         }
@@ -135,7 +135,7 @@
       "outputs": [
         {
           "name": "model",
-          "type": "MIE_TELA_MODEL",
+          "type": "ZZ_TELA_MODEL",
           "links": [
             2,
             9
@@ -399,7 +399,7 @@
       "inputs": [
         {
           "name": "model",
-          "type": "MIE_TELA_MODEL",
+          "type": "ZZ_TELA_MODEL",
           "link": 2
         },
         {
@@ -462,13 +462,13 @@
         },
         {
           "name": "references",
-          "type": "MIE_TELA_FL2VA_REFERENCES,MIE_TELA_REF2VA_REFERENCES",
+          "type": "ZZ_TELA_FL2VA_REFERENCES,ZZ_TELA_REF2VA_REFERENCES",
           "link": null,
           "shape": 7
         },
         {
           "name": "options",
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "link": null,
           "shape": 7
         },
@@ -495,7 +495,7 @@
         },
         {
           "name": "continuation_model",
-          "type": "MIE_TELA_MODEL",
+          "type": "ZZ_TELA_MODEL",
           "link": null,
           "shape": 7
         },
@@ -632,7 +632,7 @@
       "inputs": [
         {
           "name": "model",
-          "type": "MIE_TELA_MODEL",
+          "type": "ZZ_TELA_MODEL",
           "link": 9
         },
         {
@@ -695,13 +695,13 @@
         },
         {
           "name": "references",
-          "type": "MIE_TELA_FL2VA_REFERENCES,MIE_TELA_REF2VA_REFERENCES",
+          "type": "ZZ_TELA_FL2VA_REFERENCES,ZZ_TELA_REF2VA_REFERENCES",
           "link": null,
           "shape": 7
         },
         {
           "name": "options",
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "link": null,
           "shape": 7
         },
@@ -728,7 +728,7 @@
         },
         {
           "name": "continuation_model",
-          "type": "MIE_TELA_MODEL",
+          "type": "ZZ_TELA_MODEL",
           "link": null,
           "shape": 7
         },
@@ -1516,7 +1516,7 @@
       0,
       2,
       4,
-      "MIE_TELA_LORA_STACK"
+      "ZZ_TELA_LORA_STACK"
     ],
     [
       2,
@@ -1524,7 +1524,7 @@
       0,
       7,
       0,
-      "MIE_TELA_MODEL"
+      "ZZ_TELA_MODEL"
     ],
     [
       3,
@@ -1580,7 +1580,7 @@
       0,
       8,
       0,
-      "MIE_TELA_MODEL"
+      "ZZ_TELA_MODEL"
     ],
     [
       10,
