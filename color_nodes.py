@@ -6,7 +6,7 @@ from comfy import model_management, utils
 from comfy_api.latest import io
 
 
-CATEGORY = "Mie/Tela/Post-processing"
+CATEGORY = "ZZ/Tela/Post-processing"
 
 
 def _validate(images, name):
@@ -89,7 +89,7 @@ class TelaColorMatch(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaColorMatch", display_name="Tela Color Match 🐑", category=CATEGORY,
+            node_id="ZZTelaColorMatch", display_name="Tela Color Match 🐑", category=CATEGORY,
             description="Reduce gradual color drift in decoded frames. 在解码后缓解连续画面的色彩漂移。",
             inputs=[
                 io.Image.Input("images", tooltip="One chronological batch. 按时间顺序输入整段画面。"),
@@ -153,7 +153,7 @@ class TelaH3Soft(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaH3Soft", display_name="Tela H3 Soft 🐑", category=CATEGORY,
+            node_id="ZZTelaH3Soft", display_name="Tela H3 Soft 🐑", category=CATEGORY,
             description="Soften over-sharpened detail and roll off highlights after decoding. "
                         "解码后柔化过锐纹理，缓和高光。两个强度同时为 0 时直通。",
             inputs=[
