@@ -124,4 +124,7 @@ class TelaViggleRemake(TelaRuntimeNode):
             else:
                 output = run_cli(task, args, "remake.mp4", vram_budget=vram_budget,
                                  keep_comfy_models=keep_comfy_models(runtime_options))
-        return frame_sequence_output(output) if output_frames else video_output(output)
+        if output_frames:
+            output_fps = float(video.get_components().frame_rate)
+            return frame_sequence_output(output, fps_override=output_fps)
+        return video_output(output)
