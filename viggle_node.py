@@ -1,13 +1,12 @@
 """Viggle Remake uses a source video followed by picture references."""
 
 import math
-import json
 
 from comfy_api.latest import io
 
 from .backend import allocate_comfy_task_directory, temporary_inputs
 from .cli_media import (
-    keep_comfy_models, pictures_input, run_cli, runtime_args, video_frames_output, video_output, video_source, weight_input, weight_path,
+    keep_comfy_models, pictures_input, run_cli, runtime_args, frame_sequence_output, video_output, video_source, weight_input, weight_path,
     write_pictures, write_prompt,
 )
 from .nodes import TelaRuntimeNode
