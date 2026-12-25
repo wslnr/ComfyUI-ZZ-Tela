@@ -641,6 +641,18 @@ class RuntimeInstallTest(unittest.TestCase):
                 install.install_runtime(path, self.release(data))
             self.assertEqual(list(path.iterdir()), [])
 
+    def test_zip_crc_failure_reports_whether_archive_changed_after_checksum(self):
+        data = self.bundle()
+        with tempfile.TemporaryDirectory() as folder, \
+                patch.object(install, "urlopen", return_value=io.BytesIO(data)), \
+                patch.object(install, "extract_archive", side_effect=zipfile.BadZipFile(
+                    "Bad CRC-32 for file 'bin/cublasLt64_13.dll'"
+                )):
+            path = pathlib.Path(folder)
+            with self.assertRaisesRegex(RuntimeError, "archive SHA-256 still matches"):
+                install.install_runtime(path, self.release(data))
+            self.assertEqual(list(path.iterdir()), [])
+
     def test_unsafe_member_is_rejected_before_install(self):
         data = self.bundle("../outside.exe")
         with tempfile.TemporaryDirectory() as folder, patch.object(install, "urlopen", return_value=io.BytesIO(data)):
