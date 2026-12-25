@@ -817,7 +817,7 @@ def verify_runtime(staged, release):
     if cli.returncode:
         detail = cli.stderr.strip() or cli.stdout.strip() or f"exit code {cli.returncode}"
         raise RuntimeError(f"Tela executable --version failed: {detail}")
-    version = re.fullmatch(r"sfumato tela (\\S+) \\(abi v(\\d+)\\)", cli.stdout.strip())
+    version = re.fullmatch(r"sfumato tela (\S+) \(abi v(\d+)\)", cli.stdout.strip())
     if not version:
         raise RuntimeError(f"Tela executable returned an unrecognized --version response: {cli.stdout.strip()!r}")
     cli_version, cli_abi = version[1], int(version[2])
