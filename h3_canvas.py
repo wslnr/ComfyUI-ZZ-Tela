@@ -11,7 +11,7 @@ from comfy import model_management
 from comfy_api.latest import io
 from PIL import Image
 
-CanvasInput = io.Custom("MIE_TELA_H3_CANVAS")
+CanvasInput = io.Custom("ZZ_TELA_H3_CANVAS")
 PAD = "Pad Last Frame & Trim"
 
 
