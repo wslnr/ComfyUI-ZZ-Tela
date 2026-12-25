@@ -185,9 +185,9 @@ class RuntimeInstallTest(unittest.TestCase):
                          ("v0.5.27-frames.1", release["url"]))
         self.assertEqual(install.version_key("v0.5.27-frames.1"), (0, 5, 27))
         self.assertGreater(install.version_key("v0.5.27-frames.1"), install.version_key("v0.5.26"))
-        self.assertIn(("v0.5.25", "cu128"), [
-            (item["version"], install.runtime_build(item)) for item in automatic
-        ])
+        self.assertEqual(len(automatic), 1)
+        self.assertTrue(all(item["url"].startswith("https://github.com/wslnr/tela/releases/")
+                            for item in automatic))
 
     def test_unified_library_layout_does_not_weaken_legacy_checks(self):
         for platform, old, new in (("linux", "lib/libh3.so", "lib/libtela.so"),
