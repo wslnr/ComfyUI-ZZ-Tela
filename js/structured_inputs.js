@@ -1,6 +1,6 @@
 import { app } from "../../scripts/app.js";
 
-const viggle = new Set(["ZZTelaViggleRemake", "ZZTelaViggleRemakeV2"]);
+const viggle = new Set(["ZZTelaViggleRemake", "ZZTelaViggleRemakeV2", "ZZTelaViggleRemakeV2ZZ"]);
 const modes = new Set(["Megapixels", "Match Source", "Custom"]);
 
 // Keep every published input in place. Only change which widgets are visible.
@@ -10,10 +10,13 @@ function setupSize(node, isViggle) {
     const mode = field("size_mode");
     if (!mode) return;
     const linked = name => node.inputs?.some(p => p.name === name && p.link != null);
+    const validLegacySize = value => typeof value === "string" &&
+        (/^(?:\\d+(?:\\.\\d+)?|\\.\\d+)mp$/i.test(value.trim()) ||
+         /^\\d+x\\d+$/i.test(value.trim()));
     function refresh() {
-        const legacy = isViggle && (linked("size") || !!field("size")?.value?.trim());
+        const legacy = isViggle && (linked("size") || validLegacySize(field("size")?.value));
         if (isViggle) {
-            field("size").hidden = !legacy;
+            if (field("size")) field("size").hidden = !legacy;
             mode.hidden = legacy;
             field("megapixels").hidden = legacy || mode.value !== "Megapixels";
         }
@@ -49,6 +52,10 @@ function upgradeControls(node) {
         return;
     }
     if (!viggle.has(node.type)) return;
+    // V2 zz has a different widget order (prompt, legacy size, seed, then size controls).
+    // Its current schema already stores the flat named inputs; do not run the V1/V2
+    // positional migration against it. The prompt handler below handles old nested keys.
+    if (node.type === "ZZTelaViggleRemakeV2ZZ") return;
     const v2 = node.type.endsWith("V2");
     const index = v2 ? 1 : 6;
     const oldLength = v2 ? 5 : 13;
