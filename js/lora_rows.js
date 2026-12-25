@@ -2,8 +2,8 @@ import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
 
 const TYPES = new Map([
-    ["MieTelaAddLoRA", ["lora", "LoRA", "apply_mode", "auto"]],
-    ["MieTelaRefModOptions", ["refmod", "RefMod", "copies", 1]],
+    ["ZZTelaAddLoRA", ["lora", "LoRA", "apply_mode", "auto"]],
+    ["ZZTelaRefModOptions", ["refmod", "RefMod", "copies", 1]],
 ]);
 const canonical = name => name.replaceAll("\\", "/");
 
@@ -225,7 +225,7 @@ function setupRows(node, [file, label, control, initial]) {
 }
 
 app.registerExtension({
-    name: "Mie.TelaLoRARows",
+    name: "ZZ.TelaLoRARows",
     beforeRegisterNodeDef(nodeType, nodeData) {
         const config = TYPES.get(nodeData.name);
         if (!config) return;
