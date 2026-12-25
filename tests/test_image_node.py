@@ -62,7 +62,7 @@ class TelaImageTest(unittest.TestCase):
         self.assertTrue(inputs[3]["optional"])
         self.assertEqual(inputs[3]["default"], "auto")
         self.assertEqual(inputs[3]["options"], ["auto", "custom/renamed.safetensors"])
-        data = {"prompt": {"1": {"class_type": "MieTelaImage",
+        data = {"prompt": {"1": {"class_type": "ZZTelaImage",
                                  "inputs": {"video_vae": "custom\\renamed.safetensors"}}}}
         with patch.object(image_node.folder_paths, "get_filename_list", return_value=["custom/renamed.safetensors"]):
             load_plugin_module("nodes").normalize_prompt_model_paths(data)
