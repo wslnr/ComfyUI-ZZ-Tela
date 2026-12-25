@@ -9,6 +9,7 @@ sampler = load_plugin_module("sampler_v2")
 media = load_plugin_module("media_v2")
 up = load_plugin_module("upscaler")
 legacy = load_plugin_module("legacy_controls")
+viggle = load_plugin_module("viggle_node")
 
 
 def custom(name, value):
@@ -116,6 +117,36 @@ class StructuredInputTests(unittest.TestCase):
         combined = sampler.TelaRef2VAFramePinsV2.execute(batch, {"frame_indices": "Consecutive", "start": 5},
                                                         frame_pins=pins).args[0]
         self.assertEqual([i for i, _ in combined], [0, 4, 5, 6])
+
+    def test_viggle_size_modes_and_v2zz_io_contract(self):
+        class Video:
+            @staticmethod
+            def get_dimensions():
+                return 640, 360
+
+        self.assertEqual(viggle.viggle_size(Video(), {
+            "size_mode": "Megapixels", "megapixels": 0.6, "width": 960, "height": 544,
+        }), "0.6mp")
+        self.assertEqual(viggle.viggle_size(Video(), {
+            "size_mode": "Match Source", "megapixels": 0.5, "width": 960, "height": 544,
+        }), "640x352")
+        self.assertEqual(viggle.viggle_size(Video(), {
+            "size_mode": "Custom", "megapixels": 0.5, "width": 1280, "height": 720,
+        }), "1280x720")
+        self.assertEqual(viggle.viggle_size(Video(), {
+            "size_mode": "Tela Default", "megapixels": 0.5, "width": 960, "height": 544,
+        }), "")
+        with self.assertRaisesRegex(ValueError, "multiples of 32"):
+            viggle.viggle_size(Video(), {
+                "size_mode": "Custom", "megapixels": 0.5, "width": 1280, "height": 721,
+            })
+
+        schema = media.TelaViggleRemakeV2ZZ.define_schema()
+        input_ids = [item.id for item in schema.inputs]
+        output_ids = [item.id for item in schema.outputs]
+        self.assertEqual(schema.node_id, "ZZTelaViggleRemakeV2ZZ")
+        self.assertTrue({"guide_frames", "fps", "size_mode", "megapixels", "width", "height"} <= set(input_ids))
+        self.assertEqual(output_ids, ["images", "fps"])
 
     def test_original_and_dynamic_size_prompts(self):
         for node, values, expected in [
