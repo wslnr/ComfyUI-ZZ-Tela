@@ -287,7 +287,7 @@ class TelaContinuationSettings(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaContinuationSettings", display_name="Tela Continuation Settings 🐑",
+            node_id="ZZTelaContinuationSettings", display_name="Tela Continuation Settings 🐑",
             category=f"{CATEGORY}/Settings",
             inputs=[
                 io.Latent.Input("samples", display_name="Segment Canvas"),
@@ -326,7 +326,7 @@ class TelaDriftControl(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaDriftControl", display_name="Tela Drift Control 🐑", category=CATEGORY,
+            node_id="ZZTelaDriftControl", display_name="Tela Drift Control 🐑", category=CATEGORY,
             description="Share drift controls across first-pass video continuations. Keep each previous connection separate.",
             inputs=[
                 io.Combo.Input("drift_control", options=DRIFT_MODES, default="off",
@@ -348,7 +348,7 @@ class TelaSegmentSamplerV1(TelaRuntimeNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaSegmentSamplerV1", display_name="Tela Segment Sampler 🐑",
+            node_id="ZZTelaSegmentSamplerV1", display_name="Tela Segment Sampler 🐑",
             category=CATEGORY,
             description="Sample one untrimmed H3 segment without decoding video. Save AV Latent and Audio together.",
             inputs=[
