@@ -293,7 +293,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": 7,
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "pos": null,
           "link": null
         }
@@ -309,7 +309,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": null,
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "pos": null,
           "links": [
             5
@@ -366,7 +366,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": 7,
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "pos": null,
           "link": 5
         },
@@ -388,7 +388,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": null,
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "pos": null,
           "links": [
             6
@@ -443,7 +443,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": null,
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "pos": null,
           "link": 6
         },
@@ -561,7 +561,7 @@
       0,
       8,
       0,
-      "MIE_TELA_OPTIONS"
+      "ZZ_TELA_OPTIONS"
     ],
     [
       6,
@@ -569,7 +569,7 @@
       0,
       9,
       0,
-      "MIE_TELA_OPTIONS"
+      "ZZ_TELA_OPTIONS"
     ],
     [
       7,
