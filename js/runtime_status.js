@@ -431,9 +431,9 @@ async function checkRuntime(node, action = "check", build, file) {
 }
 
 app.registerExtension({
-    name: "Mie.TelaCheckRuntime",
+    name: "ZZ.TelaCheckRuntime",
     beforeRegisterNodeDef(nodeType, nodeData) {
-        if (nodeData.name !== "MieTelaCheckRuntime") return;
+        if (nodeData.name !== "ZZTelaCheckRuntime") return;
 
         const onNodeCreated = nodeType.prototype.onNodeCreated;
         nodeType.prototype.onNodeCreated = function () {
