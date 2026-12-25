@@ -41,9 +41,9 @@ class TelaLoadLatentFromOutput(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaLoadLatentFromOutput",
+            node_id="ZZTelaLoadLatentFromOutput",
             display_name="Tela Load Latent From Output 🐑",
-            category="Mie/Tela",
+            category="ZZ/Tela",
             description="Load a video or audio latent saved by ComfyUI Save Latent. For input, use Load Latent.",
             inputs=[io.Combo.Input("latent", options=[SELECT, *output_latents()], default=SELECT,
                                    tooltip="Relative to output. Refresh after saving and choose the matching take.")],
