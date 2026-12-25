@@ -705,7 +705,7 @@ class TelaCheckRuntime(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaCheckRuntime",
+            node_id="ZZTelaCheckRuntime",
             display_name="Tela Check Runtime 🐑",
             category="ZZ/Tela",
             description="Check Tela, CUDA and media tools. Install missing FFmpeg tools from the panel.",
