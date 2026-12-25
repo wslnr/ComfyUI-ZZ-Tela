@@ -174,16 +174,20 @@ class RuntimeInstallTest(unittest.TestCase):
                 self.assertGreater(events[0]["received"], 0)
                 self.assertEqual(events[-1]["received"], events[-1]["total"])
 
-    def test_win32_uses_its_approved_archives(self):
+    def test_win32_prefers_the_recommended_fork_release(self):
         with patch.object(sys, "platform", "win32"), patch("platform.machine", return_value="AMD64"):
             release = install.load_runtime_release(pathlib.Path(install.__file__).parent)
-        self.assertEqual((release["version"], release["abi"], release["name"]),
-                         ("v0.5.25", 5, "tela-windows-x86_64.zip"))
-        self.assertEqual([(item["version"], item["abi"]) for item in install.automatic_releases(release) if item["name"] == release["name"]],
-                         [("v0.5.25", 5), ("v0.5.24", 5), ("v0.5.23", 5), ("v0.5.22", 5), ("v0.5.20", 5), ("v0.5.19", 5), ("v0.5.18", 5), ("v0.5.16", 5), ("v0.5.8", 5), ("v0.5.1", 4), ("v0.4.8", 2)])
-        alternative, = [item for item in release["older"] if item.get("cuda") == "cu134" and item["version"] == release["version"]]
-        self.assertEqual((alternative["version"], alternative["abi"], alternative["name"]),
-                         ("v0.5.25", 5, "tela-windows-x86_64-cu134.zip"))
+        self.assertEqual((release["version"], release["abi"], release["cuda"], release["name"]),
+                         ("v0.5.27-frames.1", 5, "cu134", "tela-windows-x86_64-cu134.zip"))
+        self.assertTrue(release["url"].startswith("https://github.com/wslnr/tela/releases/"))
+        automatic = install.automatic_releases(release)
+        self.assertEqual((automatic[0]["version"], automatic[0]["url"]),
+                         ("v0.5.27-frames.1", release["url"]))
+        self.assertEqual(install.version_key("v0.5.27-frames.1"), (0, 5, 27))
+        self.assertGreater(install.version_key("v0.5.27-frames.1"), install.version_key("v0.5.26"))
+        self.assertIn(("v0.5.25", "cu128"), [
+            (item["version"], install.runtime_build(item)) for item in automatic
+        ])
 
     def test_unified_library_layout_does_not_weaken_legacy_checks(self):
         for platform, old, new in (("linux", "lib/libh3.so", "lib/libtela.so"),
@@ -191,7 +195,7 @@ class RuntimeInstallTest(unittest.TestCase):
             with self.subTest(platform=platform), patch.object(sys, "platform", platform), patch("platform.machine", return_value="AMD64"):
                 bundled = install.load_runtime_release(pathlib.Path(install.__file__).parent)
                 for release in install.approved_runtime_releases(bundled):
-                    version = tuple(map(int, release["version"][1:].split(".")))
+                    version = install.version_key(release["version"])
                     if version < (0, 5, 19):
                         continue
                     files = install.required_runtime_files(release)
