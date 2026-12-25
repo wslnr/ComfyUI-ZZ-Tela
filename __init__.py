@@ -49,9 +49,9 @@ class TelaExtension(ComfyExtension):
         server = getattr(PromptServer, "instance", None)
         if server is not None:
             register_lifecycle(server)
-            if hasattr(server, "add_on_prompt_handler") and not getattr(server, "_mie_tela_controls", False):
+            if hasattr(server, "add_on_prompt_handler") and not getattr(server, "_zz_tela_controls", False):
                 server.add_on_prompt_handler(upgrade_prompt)
-                server._mie_tela_controls = True
+                server._zz_tela_controls = True
 
     async def get_node_list(self):
         return [TelaFL2VASampler, TelaRef2VASampler, TelaCheckRuntime, TelaAddLoRA,
