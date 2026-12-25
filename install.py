@@ -72,6 +72,8 @@ RUNTIME_FEATURES = {
     ("0.5.24", 5): _FEATURES_0524,
     ("0.5.25", 5): _FEATURES_0525,
     ("0.5.26", 5): _FEATURES_0526,
+    # ZZ-Tela's frame-output build is based on the v0.5.26 feature set.
+    ("0.5.27-frames.1", 5): _FEATURES_0526,
 }
 
 
@@ -91,8 +93,9 @@ def runtime_catalog(root):
         return None
     manifest = json.loads((root / "runtime_release.json").read_text(encoding="utf-8"))
     releases = sorted(manifest.get(sys.platform, ()),
-                      key=lambda item: (is_automatic(item), runtime_build(item) == "cu128",
-                                        version_key(item["version"])), reverse=True)
+                      key=lambda item: (item.get("recommended") is True, is_automatic(item),
+                                        version_key(item["version"]), runtime_build(item) == "cu128"),
+                      reverse=True)
     if not releases:
         return None
     if (len({runtime_key(item) for item in releases}) != len(releases)
@@ -195,7 +198,8 @@ def cuda_build_error(build, driver_version):
 
 
 def version_key(version):
-    match = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", version)
+    # Fork builds may append a descriptive suffix, e.g. v0.5.27-frames.1.
+    match = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)(?:[-+][0-9A-Za-z.-]+)?", version)
     return tuple(map(int, match.groups())) if match else ()
 
 
