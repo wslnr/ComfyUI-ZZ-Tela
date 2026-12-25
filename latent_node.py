@@ -40,9 +40,9 @@ class TelaPikaLatent(TelaRuntimeNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaPikaLatent",
+            node_id="ZZTelaPikaLatent",
             display_name="Tela Pika Latent (Ref2VA) 🐑",
-            category="Mie/Tela",
+            category="ZZ/Tela",
             is_deprecated=True,
             description="Render with the six-step Pika Ref2VA schedule and return the native H3 video latent and original audio.",
             inputs=[
