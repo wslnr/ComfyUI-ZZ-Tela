@@ -1,6 +1,7 @@
 """Viggle Remake uses a source video followed by picture references."""
 
 import math
+import json
 
 from comfy_api.latest import io
 
@@ -102,7 +103,7 @@ class TelaViggleRemake(TelaRuntimeNode):
     @classmethod
     def execute(cls, video, checkpoint, text_encoder, video_vae, audio_vae, task_type, prompt,
                 frames, seed, pins, knots, vram_budget, reference_images=None, runtime_options=None,
-                size="", size_mode=None, megapixels=0.5, width=960, height=544, return_frames=False):
+                size="", size_mode=None, megapixels=0.5, width=960, height=544, output_frames=False):
         # An externally wired size or an old API value must still reach Tela verbatim.
         if not size.strip() and size_mode is not None:
             if isinstance(size_mode, str):
@@ -117,6 +118,11 @@ class TelaViggleRemake(TelaRuntimeNode):
                 write_prompt(work, prompt), size, frames, seed, pins, knots, vram_budget,
             )
             args.extend(runtime_args(runtime_options, h3=True, work=work, frames=frames))
-            output = run_cli(task, args, "remake.mp4", vram_budget=vram_budget,
-                             keep_comfy_models=keep_comfy_models(runtime_options))
-        return video_frames_output(output) if return_frames else video_output(output)
+            if output_frames:
+                args.extend(["--output-format", "frames"])
+                output = run_cli(task, args, "remake.frames", vram_budget=vram_budget,
+                                 keep_comfy_models=keep_comfy_models(runtime_options), output_kind="directory")
+            else:
+                output = run_cli(task, args, "remake.mp4", vram_budget=vram_budget,
+                                 keep_comfy_models=keep_comfy_models(runtime_options))
+        return frame_sequence_output(output) if output_frames else video_output(output)
