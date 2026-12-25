@@ -231,7 +231,8 @@ class TelaViggleRemakeV2ZZ(MediaRender):
             category=base.category,
             description=("Viggle Remake from an IMAGE frame batch. The input frame count is trimmed "
                          "to the nearest valid 17k+5 length. Current Tela H3 Runtime requires 24 FPS. "
-                         "The rendered video is decoded and returned as an IMAGE batch."),
+                         "Requests Tela native RGB frame output (after VAE decode, before video encoding) "
+                         "and returns the frames as an IMAGE batch. Requires Tela frame-output protocol v1."),
             not_idempotent=base.not_idempotent,
             inputs=[
                 TelaOptions.Input("options", tooltip=f"Connect {cls.config.title}."),
@@ -288,4 +289,4 @@ class TelaViggleRemakeV2ZZ(MediaRender):
         inputs["video"] = _ImageSequenceVideo(guide_frames, fps)
         inputs["frames"] = valid_frames
         return cls.source.execute(**model, **inputs, vram_budget=budget,
-                                  runtime_options=settings, return_frames=True)
+                                  runtime_options=settings, output_frames=True)
