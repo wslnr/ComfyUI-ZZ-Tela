@@ -1,13 +1,13 @@
 {
   "win32": [
     {
-      "version": "v0.5.27-frames.1",
+      "version": "v0.5.27",
       "recommended": true,
       "abi": 5,
       "cuda": "cu134",
       "name": "tela-windows-x86_64-cu134.zip",
-      "url": "https://github.com/wslnr/tela/releases/download/v0.5.27-frames.1/tela-windows-x86_64-cu134.zip",
-      "sha256": "6a2380e0579b5f0d05f9fe54b3bbf0c3d05502aa41685c502271e8cbc54a0dcb"
+      "url": "https://github.com/wslnr/tela/releases/download/v0.5.27/tela-windows-x86_64-cu134.zip",
+      "sha256": "3f5fd73c5ff6497f96c510b9f4ccc4ca64b87a5302b628ecf744cb1626733f1a"
     },
     {
       "version": "v0.5.26",
