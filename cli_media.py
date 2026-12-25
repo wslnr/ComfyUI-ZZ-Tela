@@ -301,10 +301,11 @@ def video_frames_output(path):
             for frame in container.decode(stream):
                 model_management.throw_exception_if_processing_interrupted()
                 pixels = frame.to_ndarray(format="rgb24")
-                images.append(torch.from_numpy(np.array(pixels, copy=True)).float().div_(255))
+                images.append(np.array(pixels, copy=True))
         if not images:
             raise RuntimeError("Tela Viggle Remake returned a video with no decodable frames.")
-        return io.NodeOutput(torch.stack(images), fps)
+        batch = torch.from_numpy(np.stack(images)).float().div_(255)
+        return io.NodeOutput(batch, fps)
     finally:
         Path(path).unlink(missing_ok=True)
 
