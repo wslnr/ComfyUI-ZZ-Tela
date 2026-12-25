@@ -4,6 +4,7 @@ from fractions import Fraction
 from io import BytesIO
 from pathlib import Path
 import shutil
+import math
 import struct
 
 import folder_paths
