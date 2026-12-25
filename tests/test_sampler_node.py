@@ -499,7 +499,7 @@ class SamplerNodeTest(unittest.TestCase):
         legacy, current = old.define_schema(), new.define_schema()
         self.assertTrue(legacy.is_deprecated)
         self.assertFalse(current.is_deprecated)
-        self.assertEqual(current.node_id, "MieTelaRef2VAReferencesV2")
+        self.assertEqual(current.node_id, "ZZTelaRef2VAReferencesV2")
         self.assertEqual(current.inputs[0]["default"], "Ignore")
         self.assertEqual(current.inputs[0]["options"], ["Ignore", "Include"])
         # New controls follow the published ones.
