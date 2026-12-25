@@ -27,7 +27,7 @@ def sample(counts, **kwargs):
 class DetectionTests(TestCase):
     def test_contract(self):
         for node in (face.TelaFaceDetection, face.TelaFaceBlend):
-            self.assertTrue(node.define_schema().node_id.startswith("MieTelaFace"))
+            self.assertTrue(node.define_schema().node_id.startswith("ZZTelaFace"))
         with self.assertRaisesRegex(ValueError, "BBOX_DETECTOR"):
             face.TelaFaceDetection.execute(torch.zeros(1, 32, 64, 3), object())
         for mask in (torch.zeros(1, 64, 32), torch.zeros(3, 32, 64), torch.ones(1, 32, 64, dtype=torch.uint8)):
