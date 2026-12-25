@@ -12,7 +12,7 @@ from comfy_api.latest import io
 
 from .h3_canvas import original_file, video_size, file_frames
 
-Track = io.Custom("MIE_TELA_FACE_TRACK")
+Track = io.Custom("ZZ_TELA_FACE_TRACK")
 Detector = io.Custom("BBOX_DETECTOR")
 
 
