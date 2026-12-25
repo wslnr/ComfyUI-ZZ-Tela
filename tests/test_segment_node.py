@@ -179,7 +179,7 @@ class SegmentTest(unittest.TestCase):
 
     def test_dynamic_anchor_keeps_sound_and_only_corrects_new_frames(self):
         prior = latent(7)
-        prior["_mie_tela_pcm"] = audio()
+        prior["_zz_tela_pcm"] = audio()
         with (patch.object(segment, "audio_continuation_path", return_value="window"),
               patch.object(segment, "sample_h3", side_effect=self.fake) as sample):
             v, pcm, av, count = self.run_node(previous=prior, history_frames=22, continuation_mode="audio_video",
@@ -187,7 +187,7 @@ class SegmentTest(unittest.TestCase):
         self.assertEqual(count, 7)
         self.assertEqual([c.kwargs["drift_steps"] for c in sample.call_args_list], [0, 7])
         self.assertIs(pcm, self.track)
-        self.assertIs(av["_mie_tela_pcm"], pcm)
+        self.assertIs(av["_zz_tela_pcm"], pcm)
         picture, sound = segment.split_latents(av)
         self.assertIs(v["samples"], picture)
         self.assertTrue(torch.all(picture[:, :, :7] == 3))
@@ -250,7 +250,7 @@ class SegmentTest(unittest.TestCase):
     def test_window_pass_uses_last_39_frames_then_replays_picture_with_that_track(self):
         prior = latent(7, steps=17)
         pcm = torch.linspace(-0.8, 0.8, 74400).view(1, 1, -1)
-        prior["_mie_tela_pcm"] = {"waveform": pcm, "sample_rate": 32000}
+        prior["_zz_tela_pcm"] = {"waveform": pcm, "sample_rate": 32000}
         with (patch.object(segment, "audio_continuation_path", return_value="window"),
               patch.object(segment, "sample_h3", side_effect=self.fake) as sample):
             self.assertTrue(segment.TelaSegmentSamplerV1.validate_inputs("audio_video"))
@@ -297,7 +297,7 @@ class SegmentTest(unittest.TestCase):
 
     def test_new_runtime_preserves_separate_models_and_dynamic_audio_path(self):
         prior = latent(7)
-        prior["_mie_tela_pcm"] = audio()
+        prior["_zz_tela_pcm"] = audio()
         for options, calls in (({"drift_control": "dynamic"}, 7),
                                ({"continuation_model": {"checkpoint": "other"}}, 2)):
             with (self.subTest(options=options),
