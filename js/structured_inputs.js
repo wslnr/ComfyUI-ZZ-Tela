@@ -11,7 +11,7 @@ function setupSize(node, isViggle) {
     if (!mode) return;
     const linked = name => node.inputs?.some(p => p.name === name && p.link != null);
     const validLegacySize = value => typeof value === "string" &&
-        (/^(?:\d+(?:\\.\d+)?|\\.\d+)mp$/i.test(value.trim()) ||
+        (/^(?:\d+(?:\.\d+)?|\.\d+)mp$/i.test(value.trim()) ||
          /^\d+x\d+$/i.test(value.trim()));
     function refresh() {
         const legacy = isViggle && (linked("size") || validLegacySize(field("size")?.value));
