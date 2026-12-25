@@ -206,7 +206,14 @@ class _ImageSequenceVideo:
     """Video-compatible adapter for an IMAGE batch and its declared frame rate."""
 
     def __init__(self, images, fps):
-        self._components = SimpleNamespace(images=images, frame_rate=fps, audio=None)
+        # Viggle Remake's H3 audio geometry uses its fixed 24 FPS internal timebase.
+        # A silent stereo track satisfies the forced-audio path without changing guide frames.
+        sample_rate = 32000
+        target_samples = round((int(images.shape[0]) + 1) * sample_rate / 24.0)
+        audio_samples = ((target_samples + 799) // 800) * 800
+        silence = images.new_zeros((1, 2, audio_samples))
+        audio = {"waveform": silence, "sample_rate": sample_rate}
+        self._components = SimpleNamespace(images=images, frame_rate=fps, audio=audio)
 
     def get_components(self):
         return self._components
@@ -230,15 +237,17 @@ class TelaViggleRemakeV2ZZ(MediaRender):
             display_name="Tela Viggle Remake V2 zz",
             category=base.category,
             description=("Viggle Remake from an IMAGE frame batch. The input frame count is trimmed "
-                         "to the nearest valid 17k+5 length. Current Tela H3 Runtime requires 24 FPS. "
+                         "to a valid 17k+5 length. The original frame cadence is preserved; "
+                         "H3 keeps its internal 24 FPS temporal/audio timebase. "
                          "Requests Tela native RGB frame output (after VAE decode, before video encoding) "
-                         "and returns the frames as an IMAGE batch. Requires Tela frame-output protocol v1."),
+                         "and returns the frames as an IMAGE batch with the input FPS. "
+                         "Requires Tela frame-output protocol v1."),
             not_idempotent=base.not_idempotent,
             inputs=[
                 TelaOptions.Input("options", tooltip=f"Connect {cls.config.title}."),
                 io.Image.Input("guide_frames", tooltip="IMAGE batch [F,H,W,C]. Trailing frames are trimmed to a valid 17k+5 length."),
                 io.Float.Input("fps", default=24.0, min=1.0, max=120.0, step=0.1,
-                               tooltip="Source frame rate. Current Tela H3 Runtime accepts 24 FPS only."),
+                               tooltip="Input/output frame rate. The IMAGE frame sequence is preserved without FPS resampling."),
                 *inputs,
             ],
             outputs=[io.Image.Output("images"), io.Float.Output("fps")],
@@ -257,9 +266,6 @@ class TelaViggleRemakeV2ZZ(MediaRender):
             raise ValueError("FPS must be a positive number.") from None
         if not math.isfinite(fps) or fps <= 0:
             raise ValueError("FPS must be a positive finite number.")
-        if not math.isclose(fps, 24.0, rel_tol=0.0, abs_tol=1e-6):
-            raise ValueError("The current Tela H3 Runtime requires 24 FPS. Non-24 FPS input is not supported yet.")
-
         valid_frames = 17 * ((frame_count - 5) // 17) + 5
         guide_frames = guide_frames[:valid_frames]
         settings = dict(options or {})

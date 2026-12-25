@@ -290,13 +290,14 @@ def upright_video_source(video, work):
 
 
 
-def frame_sequence_output(directory):
+def frame_sequence_output(directory, fps_override=None):
     """Read Tela native RGB frames (post-VAE, pre-video-encoder) into IMAGE + FPS.
 
     Tela frame-output protocol v1:
       CLI: --output-format frames -o <directory>
-      manifest.json: {"version": 1, "fps": 24.0, "frames": ["000000.png", ...]}
+      manifest.json: {"version": 1, "fps": <runtime fps>, "frames": ["000000.png", ...]}
       PNGs: ordered, lossless RGB frames written directly after Tela's VAE decode.
+    fps_override can preserve the source cadence when the model clock differs.
     This intentionally does not accept or decode a video container.
     """
     import json
@@ -315,10 +316,13 @@ def frame_sequence_output(directory):
         ) from error
     if manifest.get("version") != 1:
         raise RuntimeError(f"Unsupported Tela frame manifest version: {manifest.get('version')!r}.")
-    fps = manifest.get("fps")
+    manifest_fps = manifest.get("fps")
     names = manifest.get("frames")
-    if type(fps) not in (int, float) or not math.isfinite(fps) or fps <= 0:
+    if type(manifest_fps) not in (int, float) or not math.isfinite(manifest_fps) or manifest_fps <= 0:
         raise RuntimeError("Tela frame manifest contains an invalid FPS value.")
+    fps = manifest_fps if fps_override is None else float(fps_override)
+    if not math.isfinite(fps) or fps <= 0:
+        raise RuntimeError("The requested output FPS must be a positive finite number.")
     if not isinstance(names, list) or not names:
         raise RuntimeError("Tela frame manifest contains no frames.")
     images = []
