@@ -1,7 +1,7 @@
 import { app } from "../../scripts/app.js";
 
-const targets = new Set(["MieTelaImageV2", "MieTelaFL2VASamplerV2", "MieTelaRef2VASamplerV2"]);
-const references = new Set(["MieTelaFL2VAReferences", "MieTelaRef2VAReferencesV2"]);
+const targets = new Set(["ZZTelaImageV2", "ZZTelaFL2VASamplerV2", "ZZTelaRef2VASamplerV2"]);
+const references = new Set(["ZZTelaFL2VAReferences", "ZZTelaRef2VAReferencesV2"]);
 
 function update(node) {
     const refSlot = node.inputs?.findIndex(p => p.name === "references") ?? -1;
@@ -18,7 +18,7 @@ function update(node) {
 
 // Keep links and serialized values intact, including values restored by older graphs.
 app.registerExtension({
-    name: "Mie.Tela.CanvasGeometry",
+    name: "ZZ.Tela.CanvasGeometry",
     beforeRegisterNodeDef(type, data) {
         if (!targets.has(data.name) && !references.has(data.name)) return;
         const queued = new WeakSet();
