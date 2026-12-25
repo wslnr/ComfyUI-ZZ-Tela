@@ -158,14 +158,14 @@
         {
           "name": "options",
           "shape": 7,
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "link": null
         }
       ],
       "outputs": [
         {
           "name": "options",
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "links": [
             5
           ]
@@ -247,13 +247,13 @@
         {
           "name": "lora_stack",
           "shape": 7,
-          "type": "MIE_TELA_LORA_STACK",
+          "type": "ZZ_TELA_LORA_STACK",
           "link": null
         },
         {
           "name": "options",
           "shape": 7,
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "link": 2
         },
         {
@@ -269,7 +269,7 @@
       "outputs": [
         {
           "name": "options",
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "links": [
             3
           ]
@@ -311,7 +311,7 @@
       "inputs": [
         {
           "name": "options",
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "link": 3
         },
         {
@@ -377,7 +377,7 @@
         {
           "name": "canvas",
           "shape": 7,
-          "type": "MIE_TELA_H3_CANVAS",
+          "type": "ZZ_TELA_H3_CANVAS",
           "link": 4
         }
       ],
@@ -479,14 +479,14 @@
         {
           "name": "options",
           "shape": 7,
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "link": 5
         }
       ],
       "outputs": [
         {
           "name": "options",
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "links": [
             2
           ]
@@ -653,7 +653,7 @@
       "outputs": [
         {
           "name": "canvas",
-          "type": "MIE_TELA_H3_CANVAS",
+          "type": "ZZ_TELA_H3_CANVAS",
           "links": [
             4
           ]
@@ -750,7 +750,7 @@
       0,
       3,
       5,
-      "MIE_TELA_OPTIONS"
+      "ZZ_TELA_OPTIONS"
     ],
     [
       3,
@@ -758,7 +758,7 @@
       0,
       4,
       0,
-      "MIE_TELA_OPTIONS"
+      "ZZ_TELA_OPTIONS"
     ],
     [
       4,
@@ -766,7 +766,7 @@
       0,
       4,
       9,
-      "MIE_TELA_H3_CANVAS"
+      "ZZ_TELA_H3_CANVAS"
     ],
     [
       5,
@@ -774,7 +774,7 @@
       0,
       5,
       6,
-      "MIE_TELA_OPTIONS"
+      "ZZ_TELA_OPTIONS"
     ],
     [
       6,
