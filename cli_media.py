@@ -295,8 +295,9 @@ def frame_sequence_output(directory, fps_override=None):
 
     Tela frame-output protocol v1:
       CLI: --output-format frames -o <directory>
-      manifest.json: {"version": 1, "fps": 24.0, "frames": ["000000.png", ...]}
+      manifest.json: {"version": 1, "fps": <runtime fps>, "frames": ["000000.png", ...]}
       PNGs: ordered, lossless RGB frames written directly after Tela's VAE decode.
+    fps_override can preserve the source cadence when the model clock differs.
     This intentionally does not accept or decode a video container.
     """
     import json
