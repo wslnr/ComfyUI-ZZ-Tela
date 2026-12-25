@@ -154,7 +154,10 @@ def run_cli(task, build, name, *, vram_budget=None, keep_comfy_models=False, out
         run_output_process(command, output, model_management.throw_exception_if_processing_interrupted,
                            name, cwd=task, env=tela_subprocess_env(executable), output_kind=output_kind)
     except BaseException:
-        output.unlink(missing_ok=True)
+        if output.is_dir():
+            shutil.rmtree(output, ignore_errors=True)
+        else:
+            output.unlink(missing_ok=True)
         raise
     return output
 
