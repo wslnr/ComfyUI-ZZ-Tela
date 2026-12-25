@@ -433,7 +433,7 @@ def install_memory_hook(model_management):
     global _memory_hook_active
 
     original = getattr(model_management, "free_memory", None)
-    if getattr(original, "_mie_tela_memory_hook", False):
+    if getattr(original, "_zz_tela_memory_hook", False):
         _memory_hook_active = True
         return
     try:
@@ -460,7 +460,7 @@ def install_memory_hook(model_management):
                                         close=memory_required >= 1e29)
         return result
 
-    free_memory._mie_tela_memory_hook = True
+    free_memory._zz_tela_memory_hook = True
     model_management.free_memory = free_memory
     _memory_hook_active = True
 
@@ -471,7 +471,7 @@ def register_lifecycle(server):
     from comfy import model_management
 
     app = getattr(server, "app", None)
-    if app is None or app.frozen or app.middlewares.frozen or getattr(server, "_mie_tela_lifecycle", False):
+    if app is None or app.frozen or app.middlewares.frozen or getattr(server, "_zz_tela_lifecycle", False):
         return
 
     @web.middleware
@@ -491,7 +491,7 @@ def register_lifecycle(server):
 
     app.middlewares.append(free_tela)
     app.on_shutdown.append(stop)
-    server._mie_tela_lifecycle = True
+    server._zz_tela_lifecycle = True
     install_memory_hook(model_management)
 
 
