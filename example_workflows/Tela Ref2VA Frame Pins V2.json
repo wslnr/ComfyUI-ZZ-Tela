@@ -94,7 +94,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": 7,
-          "type": "MIE_TELA_LORA_STACK",
+          "type": "ZZ_TELA_LORA_STACK",
           "pos": null,
           "link": null
         }
@@ -110,7 +110,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": null,
-          "type": "MIE_TELA_LORA_STACK",
+          "type": "ZZ_TELA_LORA_STACK",
           "pos": null,
           "links": [
             1
@@ -158,7 +158,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": 7,
-          "type": "MIE_TELA_LORA_STACK",
+          "type": "ZZ_TELA_LORA_STACK",
           "pos": null,
           "link": 1
         }
@@ -174,7 +174,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": null,
-          "type": "MIE_TELA_MODEL",
+          "type": "ZZ_TELA_MODEL",
           "pos": null,
           "links": [
             3,
@@ -225,7 +225,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": 7,
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "pos": null,
           "link": null
         }
@@ -241,7 +241,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": null,
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "pos": null,
           "links": [
             5,
@@ -560,7 +560,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": 7,
-          "type": "MIE_TELA_REF2VA_FRAME_PINS",
+          "type": "ZZ_TELA_REF2VA_FRAME_PINS",
           "pos": null,
           "link": null
         }
@@ -576,7 +576,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": null,
-          "type": "MIE_TELA_REF2VA_REFERENCES",
+          "type": "ZZ_TELA_REF2VA_REFERENCES",
           "pos": null,
           "links": [
             7
@@ -620,7 +620,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": null,
-          "type": "MIE_TELA_MODEL",
+          "type": "ZZ_TELA_MODEL",
           "pos": null,
           "link": 3
         },
@@ -662,7 +662,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": 7,
-          "type": "MIE_TELA_REF2VA_REFERENCES",
+          "type": "ZZ_TELA_REF2VA_REFERENCES",
           "pos": null,
           "link": 7
         },
@@ -676,7 +676,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": 7,
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "pos": null,
           "link": 5
         },
@@ -841,7 +841,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": null,
-          "type": "MIE_TELA_REF2VA_FRAME_PINS",
+          "type": "ZZ_TELA_REF2VA_FRAME_PINS",
           "pos": null,
           "links": [
             10
@@ -1086,7 +1086,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": 7,
-          "type": "MIE_TELA_REF2VA_FRAME_PINS",
+          "type": "ZZ_TELA_REF2VA_FRAME_PINS",
           "pos": null,
           "link": 10
         }
@@ -1102,7 +1102,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": null,
-          "type": "MIE_TELA_REF2VA_REFERENCES",
+          "type": "ZZ_TELA_REF2VA_REFERENCES",
           "pos": null,
           "links": [
             15
@@ -1146,7 +1146,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": null,
-          "type": "MIE_TELA_MODEL",
+          "type": "ZZ_TELA_MODEL",
           "pos": null,
           "link": 11
         },
@@ -1188,7 +1188,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": 7,
-          "type": "MIE_TELA_REF2VA_REFERENCES",
+          "type": "ZZ_TELA_REF2VA_REFERENCES",
           "pos": null,
           "link": 15
         },
@@ -1202,7 +1202,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": 7,
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "pos": null,
           "link": 13
         },
@@ -1879,7 +1879,7 @@
       0,
       8,
       0,
-      "MIE_TELA_MODEL"
+      "ZZ_TELA_MODEL"
     ],
     [
       4,
@@ -1911,7 +1911,7 @@
       0,
       14,
       0,
-      "MIE_TELA_MODEL"
+      "ZZ_TELA_MODEL"
     ],
     [
       12,
@@ -1999,7 +1999,7 @@
       0,
       13,
       10,
-      "MIE_TELA_REF2VA_FRAME_PINS"
+      "ZZ_TELA_REF2VA_FRAME_PINS"
     ],
     [
       1,
@@ -2007,7 +2007,7 @@
       0,
       3,
       0,
-      "MIE_TELA_LORA_STACK"
+      "ZZ_TELA_LORA_STACK"
     ],
     [
       7,
@@ -2015,7 +2015,7 @@
       0,
       8,
       3,
-      "MIE_TELA_REF2VA_REFERENCES"
+      "ZZ_TELA_REF2VA_REFERENCES"
     ],
     [
       5,
@@ -2023,7 +2023,7 @@
       0,
       8,
       4,
-      "MIE_TELA_OPTIONS"
+      "ZZ_TELA_OPTIONS"
     ],
     [
       15,
@@ -2031,7 +2031,7 @@
       0,
       14,
       3,
-      "MIE_TELA_REF2VA_REFERENCES"
+      "ZZ_TELA_REF2VA_REFERENCES"
     ],
     [
       13,
@@ -2039,7 +2039,7 @@
       0,
       14,
       4,
-      "MIE_TELA_OPTIONS"
+      "ZZ_TELA_OPTIONS"
     ],
     [
       22,
