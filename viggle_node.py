@@ -108,7 +108,7 @@ class TelaViggleRemake(TelaRuntimeNode):
         # the numeric placeholder "0"; it must not override the structured size controls.
         size = str(size or "").strip()
         if size and size != "0":
-            if not (re.fullmatch(r"(?:\d+(?:\\.\d+)?|\\.\d+)mp", size, re.IGNORECASE)
+            if not (re.fullmatch(r"(?:\d+(?:\.\d+)?|\.\d+)mp", size, re.IGNORECASE)
                     or re.fullmatch(r"\d+x\d+", size, re.IGNORECASE)):
                 raise ValueError(f"Invalid legacy Viggle size {size!r}; use Megapixels or Width x Height.")
         else:
