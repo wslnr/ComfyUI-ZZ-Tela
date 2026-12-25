@@ -494,7 +494,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": 7,
-          "type": "MIE_TELA_LORA_STACK",
+          "type": "ZZ_TELA_LORA_STACK",
           "pos": null,
           "link": null
         }
@@ -511,7 +511,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": null,
-          "type": "MIE_TELA_LORA_STACK",
+          "type": "ZZ_TELA_LORA_STACK",
           "pos": null,
           "links": [
             17
@@ -627,7 +627,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": 7,
-          "type": "MIE_TELA_LORA_STACK",
+          "type": "ZZ_TELA_LORA_STACK",
           "pos": null,
           "link": 17
         }
@@ -644,7 +644,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": null,
-          "type": "MIE_TELA_MODEL",
+          "type": "ZZ_TELA_MODEL",
           "pos": null,
           "links": [
             10
@@ -695,7 +695,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": null,
-          "type": "MIE_TELA_MODEL",
+          "type": "ZZ_TELA_MODEL",
           "pos": null,
           "link": 10
         },
@@ -842,7 +842,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": 7,
-          "type": "MIE_TELA_FL2VA_REFERENCES",
+          "type": "ZZ_TELA_FL2VA_REFERENCES",
           "pos": null,
           "link": 12
         },
@@ -857,7 +857,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": 7,
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "pos": null,
           "link": 15
         },
@@ -1158,7 +1158,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": null,
-          "type": "MIE_TELA_FL2VA_REFERENCES",
+          "type": "ZZ_TELA_FL2VA_REFERENCES",
           "pos": null,
           "links": [
             12
@@ -1247,7 +1247,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": 7,
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "pos": null,
           "link": null
         }
@@ -1264,7 +1264,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": null,
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "pos": null,
           "links": [
             13
@@ -1441,7 +1441,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": 7,
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "pos": null,
           "link": 13
         }
@@ -1458,7 +1458,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": null,
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "pos": null,
           "links": [
             14
@@ -1616,7 +1616,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": 7,
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "pos": null,
           "link": 14
         }
@@ -1633,7 +1633,7 @@
           "nameLocked": null,
           "removable": null,
           "shape": null,
-          "type": "MIE_TELA_OPTIONS",
+          "type": "ZZ_TELA_OPTIONS",
           "pos": null,
           "links": [
             15
@@ -1855,7 +1855,7 @@
       0,
       9,
       0,
-      "MIE_TELA_MODEL"
+      "ZZ_TELA_MODEL"
     ],
     [
       11,
@@ -1871,7 +1871,7 @@
       0,
       9,
       9,
-      "MIE_TELA_FL2VA_REFERENCES"
+      "ZZ_TELA_FL2VA_REFERENCES"
     ],
     [
       13,
@@ -1879,7 +1879,7 @@
       0,
       13,
       7,
-      "MIE_TELA_OPTIONS"
+      "ZZ_TELA_OPTIONS"
     ],
     [
       14,
@@ -1887,7 +1887,7 @@
       0,
       14,
       6,
-      "MIE_TELA_OPTIONS"
+      "ZZ_TELA_OPTIONS"
     ],
     [
       15,
@@ -1895,7 +1895,7 @@
       0,
       9,
       10,
-      "MIE_TELA_OPTIONS"
+      "ZZ_TELA_OPTIONS"
     ],
     [
       16,
@@ -1911,7 +1911,7 @@
       0,
       8,
       4,
-      "MIE_TELA_LORA_STACK"
+      "ZZ_TELA_LORA_STACK"
     ],
     [
       18,
