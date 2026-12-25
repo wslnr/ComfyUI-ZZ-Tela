@@ -74,7 +74,7 @@ class TelaViggleRemake(TelaRuntimeNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaViggleRemake", display_name="Tela Viggle Remake 🐑", category="Mie/Tela",
+            node_id="ZZTelaViggleRemake", display_name="Tela Viggle Remake 🐑", category="ZZ/Tela",
             is_deprecated=True,
             description="Video editing or subject replacement with dedicated Viggle Remake weights.",
             inputs=[
