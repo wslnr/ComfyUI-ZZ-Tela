@@ -17,11 +17,11 @@ from .sampler_node import (
     model_weight_inputs, persona_pack_input, ref2va_frame_inputs, residency_input, sample_h3, sampler_output_ports,
 )
 
-TelaModel = io.Custom("MIE_TELA_MODEL")
-TelaOptions = io.Custom("MIE_TELA_OPTIONS")
-FL2VAReferences = io.Custom("MIE_TELA_FL2VA_REFERENCES")
-Ref2VAReferences = io.Custom("MIE_TELA_REF2VA_REFERENCES")
-Ref2VAFramePins = io.Custom("MIE_TELA_REF2VA_FRAME_PINS")
+TelaModel = io.Custom("ZZ_TELA_MODEL")
+TelaOptions = io.Custom("ZZ_TELA_OPTIONS")
+FL2VAReferences = io.Custom("ZZ_TELA_FL2VA_REFERENCES")
+Ref2VAReferences = io.Custom("ZZ_TELA_REF2VA_REFERENCES")
+Ref2VAFramePins = io.Custom("ZZ_TELA_REF2VA_FRAME_PINS")
 
 CATEGORY = "ZZ/Tela"
 SETTINGS = f"{CATEGORY}/Settings"
