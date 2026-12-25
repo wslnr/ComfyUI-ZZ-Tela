@@ -72,7 +72,7 @@ function fileSummary(node) {
     async function read(name, pending) {
         let counts = null;
         try {
-            const response = await api.fetchApi("/mie/tela/refmod-info?file=" + encodeURIComponent(name));
+            const response = await api.fetchApi("/zz/tela/refmod-info?file=" + encodeURIComponent(name));
             const data = response.ok && await response.json();
             if (data && kinds.every(k => Number.isInteger(data[k]) && data[k] >= 0))
                 counts = kinds.map(k => data[k]);
