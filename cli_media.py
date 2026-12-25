@@ -136,7 +136,7 @@ def keep_comfy_models(settings):
     return bool(settings) and settings.get("keep_comfy_models") is True
 
 
-def run_cli(task, build, name, *, vram_budget=None, keep_comfy_models=False):
+def run_cli(task, build, name, *, vram_budget=None, keep_comfy_models=False, output_kind="file"):
     """Keep the diagnostic log. Only successful video outputs outlive their caller.
 
     vram_budget is the job's own --vram-budget text; with keep_comfy_models it bounds how much
@@ -151,7 +151,7 @@ def run_cli(task, build, name, *, vram_budget=None, keep_comfy_models=False):
     prepare_vram_for_subprocess(model_management, vram_budget=vram_budget, keep_comfy_models=keep_comfy_models)
     try:
         run_output_process(command, output, model_management.throw_exception_if_processing_interrupted,
-                           name, cwd=task, env=tela_subprocess_env(executable))
+                           name, cwd=task, env=tela_subprocess_env(executable), output_kind=output_kind)
     except BaseException:
         output.unlink(missing_ok=True)
         raise
@@ -286,28 +286,55 @@ def upright_video_source(video, work):
 
 
 
-def video_frames_output(path):
-    """Decode a rendered video into a ComfyUI IMAGE batch and report its frame rate."""
-    import av
+def frame_sequence_output(directory):
+    """Read Tela native RGB frames (post-VAE, pre-video-encoder) into IMAGE + FPS.
+
+    Tela frame-output protocol v1:
+      CLI: --output-format frames -o <directory>
+      manifest.json: {"version": 1, "fps": 24.0, "frames": ["000000.png", ...]}
+      PNGs: ordered, lossless RGB frames written directly after Tela's VAE decode.
+    This intentionally does not accept or decode a video container.
+    """
+    import json
     import numpy as np
     import torch
+    from PIL import Image
 
+    directory = Path(directory)
+    manifest_path = directory / "manifest.json"
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise RuntimeError(
+            "Tela did not produce the native frame-output manifest (manifest.json). "
+            "This requires a Tela runtime implementing frame-output protocol v1."
+        ) from error
+    if manifest.get("version") != 1:
+        raise RuntimeError(f"Unsupported Tela frame manifest version: {manifest.get('version')!r}.")
+    fps = manifest.get("fps")
+    names = manifest.get("frames")
+    if type(fps) not in (int, float) or not math.isfinite(fps) or fps <= 0:
+        raise RuntimeError("Tela frame manifest contains an invalid FPS value.")
+    if not isinstance(names, list) or not names:
+        raise RuntimeError("Tela frame manifest contains no frames.")
     images = []
     try:
-        with av.open(str(path)) as container:
-            stream = container.streams.video[0]
-            rate = stream.average_rate or stream.base_rate
-            fps = float(rate) if rate is not None else 24.0
-            for frame in container.decode(stream):
-                model_management.throw_exception_if_processing_interrupted()
-                pixels = frame.to_ndarray(format="rgb24")
-                images.append(np.array(pixels, copy=True))
-        if not images:
-            raise RuntimeError("Tela Viggle Remake returned a video with no decodable frames.")
+        for name in names:
+            if not isinstance(name, str) or Path(name).name != name:
+                raise RuntimeError("Tela frame manifest contains an invalid frame filename.")
+            model_management.throw_exception_if_processing_interrupted()
+            path = directory / name
+            with Image.open(path) as image:
+                if image.mode != "RGB":
+                    image = image.convert("RGB")
+                images.append(np.array(image, copy=True))
+        shape = images[0].shape
+        if any(frame.shape != shape for frame in images):
+            raise RuntimeError("Tela native frame sequence contains inconsistent frame dimensions.")
         batch = torch.from_numpy(np.stack(images)).float().div_(255)
-        return io.NodeOutput(batch, fps)
+        return io.NodeOutput(batch, float(fps))
     finally:
-        Path(path).unlink(missing_ok=True)
+        shutil.rmtree(directory, ignore_errors=True)
 
 def video_output(path):
     from comfy_api.latest import InputImpl
