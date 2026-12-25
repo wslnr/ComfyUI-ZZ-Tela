@@ -181,6 +181,7 @@ class RuntimeInstallTest(unittest.TestCase):
         self.assertEqual((release["version"], release["abi"], release["cuda"], release["name"]),
                          ("v0.5.27", 5, "cu134", "tela-windows-x86_64-cu134.zip"))
         self.assertTrue(release["url"].startswith("https://github.com/wslnr/tela/releases/"))
+        self.assertEqual(release["sha256"], "3f5fd73c5ff6497f96c510b9f4ccc4ca64b87a5302b628ecf744cb1626733f1a")
         automatic = install.automatic_releases(release)
         self.assertEqual((automatic[0]["version"], automatic[0]["url"]),
                          ("v0.5.27", release["url"]))
