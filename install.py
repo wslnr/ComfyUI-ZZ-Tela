@@ -73,7 +73,7 @@ RUNTIME_FEATURES = {
     ("0.5.25", 5): _FEATURES_0525,
     ("0.5.26", 5): _FEATURES_0526,
     # ZZ-Tela's frame-output build is based on the v0.5.26 feature set.
-    ("0.5.27-frames.1", 5): _FEATURES_0526,
+    ("0.5.27", 5): _FEATURES_0526,
 }
 
 
