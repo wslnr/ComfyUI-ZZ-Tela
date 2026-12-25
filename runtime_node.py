@@ -691,8 +691,8 @@ def register_routes(server_instance=None):
     key = id(instance)
     if key in _registered_servers:
         return False
-    instance.routes.post("/mie/tela/check-runtime")(check_runtime_endpoint)
-    instance.routes.get("/mie/tela/refmod-info")(refmod_info_endpoint)
+    instance.routes.post("/zz/tela/check-runtime")(check_runtime_endpoint)
+    instance.routes.get("/zz/tela/refmod-info")(refmod_info_endpoint)
     instance.add_on_prompt_handler(normalize_prompt_model_paths)
     _registered_servers.add(key)
     return True
