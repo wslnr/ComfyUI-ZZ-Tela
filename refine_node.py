@@ -32,9 +32,9 @@ class TelaRefineLatent(TelaRuntimeNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaRefineLatent",
+            node_id="ZZTelaRefineLatent",
             display_name="Tela Refine Latent 🐑",
-            category="Mie/Tela",
+            category="ZZ/Tela",
             is_deprecated=True,
             description="Run Tela Euler refinement from an upscaled H3 latent with MiniMax H3 positive conditioning. An attached audio latent is held fixed.",
             inputs=[
