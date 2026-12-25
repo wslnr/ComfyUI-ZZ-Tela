@@ -204,7 +204,7 @@ class TelaImageUpscaler(TelaRuntimeNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaImageUpscaler", display_name="Tela Image Upscaler 🐑", category="Mie/Tela",
+            node_id="ZZTelaImageUpscaler", display_name="Tela Image Upscaler 🐑", category="ZZ/Tela",
             is_deprecated=True,
             description="RelayVSR or SeedVR2. Each batch item is an independent still image.",
             inputs=[io.Image.Input("images"), *settings_inputs()], outputs=[io.Image.Output("images")],
@@ -233,7 +233,7 @@ class TelaVideoUpscaler(TelaRuntimeNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaVideoUpscaler", display_name="Tela Video Upscaler 🐑", category="Mie/Tela",
+            node_id="ZZTelaVideoUpscaler", display_name="Tela Video Upscaler 🐑", category="ZZ/Tela",
             is_deprecated=True,
             description="Upscale one VIDEO with temporal context. For IMAGE batches, connect Create Video first.",
             inputs=[io.Video.Input("video"), *settings_inputs()], outputs=[io.Video.Output("video")],
