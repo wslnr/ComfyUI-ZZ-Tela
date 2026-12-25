@@ -141,7 +141,7 @@ class ExtendSettingsNodeTests(unittest.TestCase):
 
     def test_schema_matches_sibling_settings_nodes(self):
         schema = extend.TelaExtendSettings.define_schema()
-        self.assertEqual(schema.node_id, "MieTelaExtendSettings")
+        self.assertEqual(schema.node_id, "ZZTelaExtendSettings")
         self.assertEqual(schema.category, v2.SETTINGS)
         self.assertEqual([item.id for item in schema.inputs],
                          ["source", "audio", "anchor", "frames", "at", "include_audio", "soft", "options"])
