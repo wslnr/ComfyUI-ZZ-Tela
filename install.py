@@ -198,7 +198,7 @@ def cuda_build_error(build, driver_version):
 
 
 def version_key(version):
-    # Fork builds may append a descriptive suffix, e.g. v0.5.27-frames.1.
+    # Fork builds may append a descriptive suffix, e.g. v0.5.27-custom.1.
     match = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)(?:[-+][0-9A-Za-z.-]+)?", version)
     return tuple(map(int, match.groups())) if match else ()
 
