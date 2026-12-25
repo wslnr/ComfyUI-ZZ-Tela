@@ -1,10 +1,10 @@
 import { app } from "../../scripts/app.js";
 
-const BATCH_REFERENCES = new Set(["MieTelaIdeogramImage", "MieTelaViggleRemake",
-    "MieTelaIdeogramImageV2", "MieTelaViggleRemakeV2", "MieTelaCreateRefMod"]);
-const REF2VA_NODES = new Set(["MieTelaRef2VASampler", "MieTelaRef2VAReferences", "MieTelaRef2VAReferencesV2"]);
-const REFERENCE_NODES = new Set([...REF2VA_NODES, "MieTelaImage",
-    "MieTelaImageV2", ...BATCH_REFERENCES]);
+const BATCH_REFERENCES = new Set(["ZZTelaIdeogramImage", "ZZTelaViggleRemake",
+    "ZZTelaIdeogramImageV2", "ZZTelaViggleRemakeV2", "ZZTelaCreateRefMod"]);
+const REF2VA_NODES = new Set(["ZZTelaRef2VASampler", "ZZTelaRef2VAReferences", "ZZTelaRef2VAReferencesV2"]);
+const REFERENCE_NODES = new Set([...REF2VA_NODES, "ZZTelaImage",
+    "ZZTelaImageV2", ...BATCH_REFERENCES]);
 const PICTURE_SOCKET = /^reference_images[.]ref_image_(\d+)$/;
 const AUDIO_SOCKET = /^additional_reference_audio[.]audio_(\d+)$/;
 // Per-picture controls of Tela Ref2VA References V2, one slot per picture socket.
@@ -44,7 +44,7 @@ function followPictures(node, connected) {
 // Show slot N while picture socket N is connected, and its Megapixels only for custom. Widgets are never removed,
 // so saved widgets_values keep their positions. When a subgraph takes the whole group of sockets, every slot shows.
 function presentPictureSlots(node, connected) {
-    if (node.type !== "MieTelaRef2VAReferencesV2" || !Array.isArray(node.widgets)) return;
+    if (node.type !== "ZZTelaRef2VAReferencesV2" || !Array.isArray(node.widgets)) return;
     followPictures(node, connected);
     const shown = [...connected.values()];
     const group = node.inputs?.some(input => input.name === "reference_images" && input.link != null);
@@ -122,10 +122,10 @@ function presentReferences(node) {
 }
 
 app.registerExtension({
-    name: "Mie.TelaRef2VAReferences",
+    name: "ZZ.TelaRef2VAReferences",
     beforeRegisterNodeDef(nodeType, nodeData) {
         if (!REFERENCE_NODES.has(nodeData.name)) return;
-        if (nodeData.name === "MieTelaCreateRefMod") {
+        if (nodeData.name === "ZZTelaCreateRefMod") {
             const original = nodeType.prototype.onExecuted;
             nodeType.prototype.onExecuted = function (output) {
                 original?.apply(this, arguments);
