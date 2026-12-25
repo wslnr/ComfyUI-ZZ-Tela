@@ -164,7 +164,7 @@ class TelaExtendSettings(io.ComfyNode):
 
     @classmethod
     def define_schema(cls):
-        schema = settings_schema("MieTelaExtendSettings", "Tela Extend Settings", [
+        schema = settings_schema("ZZTelaExtendSettings", "Tela Extend Settings", [
             io.MultiType.Input("source", types=[io.Video, io.Image], display_name="Source",
                                tooltip="The clip to continue: a VIDEO, or an IMAGE batch at 24 fps with the optional AUDIO."),
             io.Audio.Input("audio", optional=True,
