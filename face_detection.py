@@ -136,9 +136,9 @@ class TelaFaceDetection(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaFaceDetection",
+            node_id="ZZTelaFaceDetection",
             display_name="Tela Face Detection 🐑",
-            category="Mie/Tela",
+            category="ZZ/Tela",
             description="One continuous subject. Connect a face BBOX_DETECTOR from Impact. Tracking ends on multiple faces or three misses. No biometric identification.",
             inputs=[
                 io.MultiType.Input("source", types=[io.Image, io.Video]),
@@ -249,9 +249,9 @@ class TelaFaceBlend(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaFaceBlend",
+            node_id="ZZTelaFaceBlend",
             display_name="Tela Face Blend 🐑",
-            category="Mie/Tela",
+            category="ZZ/Tela",
             description="Apply protection once after FaceFix and fade near tracking gaps. Use the same source for detection and Canvas.",
             inputs=[Track.Input("track"), io.Image.Input("images")],
             outputs=[io.Image.Output("images")],
