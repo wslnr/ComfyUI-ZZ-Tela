@@ -29,7 +29,7 @@ class NodesHelperTest(unittest.TestCase):
                 ("plato_keys", str(pathlib.Path("shared/plato_keys"))),
             ])
         with patch.object(nodes.folder_paths, "get_filename_list", return_value=["folder/key.safetensors"]):
-            for kind in ("MieTelaH3Models", "MieTelaH3ImageOptions"):
+            for kind in ("ZZTelaH3Models", "ZZTelaH3ImageOptions"):
                 inputs = {"plato_key": "folder\\key.safetensors"}
                 nodes.normalize_prompt_model_paths({"prompt": {"1": {"class_type": kind, "inputs": inputs}}})
                 self.assertEqual(inputs["plato_key"], "folder/key.safetensors")
