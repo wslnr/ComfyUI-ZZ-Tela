@@ -89,7 +89,7 @@ def previous_sound(previous):
 
 def history_pcm(previous, sound, history_frames, audio_vae):
     # A direct AV link carries the original PCM. An archived AV pair may have only tensors.
-    track = previous.get("_mie_tela_pcm")
+    track = previous.get("_zz_tela_pcm")
     if track is None:
         from comfy_extras.nodes_audio import vae_decode_audio
 
@@ -279,7 +279,7 @@ def sample_segment(model, mode, prompt, samples, start_from, sampler, steps, den
         video, av = _anchor_tail(video, av, reference, history, anchor_strength)
     logger.info("Tela segment V1 | %s | %s | seed %s | frames %s | history %s | render_calls %s",
                 mode, start_from, seed, frames, history_frames, calls)
-    return video, audio, {**av, "_mie_tela_pcm": audio}, calls
+    return video, audio, {**av, "_zz_tela_pcm": audio}, calls
 
 
 class TelaContinuationSettings(io.ComfyNode):
