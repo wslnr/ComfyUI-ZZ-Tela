@@ -375,7 +375,7 @@ def sampler_schema(node_id, display_name, model_type=None):
     return io.Schema(
         node_id=node_id,
         display_name=display_name,
-        category="Mie/Tela",
+        category="ZZ/Tela",
         is_deprecated=model_type is None,
         description="Use an empty H3 latent to generate or a populated H3 latent to refine. Connect an optional stack of independently weighted Tela LoRAs.",
         inputs=inputs,
@@ -403,7 +403,7 @@ class ResidencyPolicyInput:
 class TelaFL2VASampler(ResidencyPolicyInput, TelaRuntimeNode):
     @classmethod
     def define_schema(cls):
-        return sampler_schema("MieTelaFL2VASampler", "Tela FL2VA Sampler 🐑", "FL2VA")
+        return sampler_schema("ZZTelaFL2VASampler", "Tela FL2VA Sampler 🐑", "FL2VA")
 
     @classmethod
     def execute(cls, first_frame=None, **inputs):
@@ -413,7 +413,7 @@ class TelaFL2VASampler(ResidencyPolicyInput, TelaRuntimeNode):
 class TelaRef2VASampler(ResidencyPolicyInput, TelaRuntimeNode):
     @classmethod
     def define_schema(cls):
-        return sampler_schema("MieTelaRef2VASampler", "Tela Ref2VA Sampler 🐑", "Ref2VA")
+        return sampler_schema("ZZTelaRef2VASampler", "Tela Ref2VA Sampler 🐑", "Ref2VA")
 
     @classmethod
     def execute(cls, lock_first_frame=None, lock_last_frame=None, **inputs):
@@ -424,7 +424,7 @@ class TelaRef2VASampler(ResidencyPolicyInput, TelaRuntimeNode):
 class TelaH3Sampler(TelaRuntimeNode):
     @classmethod
     def define_schema(cls):
-        return sampler_schema("MieTelaH3Sampler", "Tela H3 Sampler 🐑")
+        return sampler_schema("ZZTelaH3Sampler", "Tela H3 Sampler 🐑")
 
     @classmethod
     def execute(cls, **inputs):
