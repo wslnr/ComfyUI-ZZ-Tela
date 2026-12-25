@@ -25,28 +25,28 @@ SAMPLER_MODEL_FIELDS = {
     "video_vae": "vae", "audio_vae": "vae",
 }
 TELA_MODEL_FIELDS = {
-    "MieTelaIdeogramImage": {"checkpoint": "diffusion_models", "text_encoder": "text_encoders", "vae": "vae"},
-    "MieTelaViggleRemake": SAMPLER_MODEL_FIELDS,
-    "MieTelaFL2VASampler": SAMPLER_MODEL_FIELDS,
-    "MieTelaRef2VASampler": SAMPLER_MODEL_FIELDS,
-    "MieTelaH3Models": {**SAMPLER_MODEL_FIELDS, "plato_key": "plato_keys"},
-    "MieTelaH3Sampler": SAMPLER_MODEL_FIELDS,
-    "MieTelaPikaLatent": SAMPLER_MODEL_FIELDS,
-    "MieTelaRefineLatent": {"checkpoint": "diffusion_models", "lora": "loras"},
-    "MieTelaRender": {**SAMPLER_MODEL_FIELDS, "lora": "loras"},
-    "MieTelaAddLoRA": {"lora": "loras"},
-    "MieTelaRefModOptions": {"refmod": "refmods"},
-    "MieTelaCreateRefMod": {"video_vae": "vae", "audio_vae": "vae"},
-    "MieTelaRefVSRSettings": {"upscale_model": "latent_upscale_models"},
-    "MieTelaImage": {"checkpoint": "diffusion_models", "text_encoder": "text_encoders",
+    "ZZTelaIdeogramImage": {"checkpoint": "diffusion_models", "text_encoder": "text_encoders", "vae": "vae"},
+    "ZZTelaViggleRemake": SAMPLER_MODEL_FIELDS,
+    "ZZTelaFL2VASampler": SAMPLER_MODEL_FIELDS,
+    "ZZTelaRef2VASampler": SAMPLER_MODEL_FIELDS,
+    "ZZTelaH3Models": {**SAMPLER_MODEL_FIELDS, "plato_key": "plato_keys"},
+    "ZZTelaH3Sampler": SAMPLER_MODEL_FIELDS,
+    "ZZTelaPikaLatent": SAMPLER_MODEL_FIELDS,
+    "ZZTelaRefineLatent": {"checkpoint": "diffusion_models", "lora": "loras"},
+    "ZZTelaRender": {**SAMPLER_MODEL_FIELDS, "lora": "loras"},
+    "ZZTelaAddLoRA": {"lora": "loras"},
+    "ZZTelaRefModOptions": {"refmod": "refmods"},
+    "ZZTelaCreateRefMod": {"video_vae": "vae", "audio_vae": "vae"},
+    "ZZTelaRefVSRSettings": {"upscale_model": "latent_upscale_models"},
+    "ZZTelaImage": {"checkpoint": "diffusion_models", "text_encoder": "text_encoders",
                      "image_vae": "vae", "video_vae": "vae"},
 }
 
 
 TELA_MODEL_FIELDS.update({
-    "MieTelaIdeogramOptions": TELA_MODEL_FIELDS["MieTelaIdeogramImage"],
-    "MieTelaViggleOptions": SAMPLER_MODEL_FIELDS,
-    "MieTelaH3ImageOptions": {**TELA_MODEL_FIELDS["MieTelaImage"], "plato_key": "plato_keys"},
+    "ZZTelaIdeogramOptions": TELA_MODEL_FIELDS["ZZTelaIdeogramImage"],
+    "ZZTelaViggleOptions": SAMPLER_MODEL_FIELDS,
+    "ZZTelaH3ImageOptions": {**TELA_MODEL_FIELDS["ZZTelaImage"], "plato_key": "plato_keys"},
 })
 
 
@@ -229,9 +229,9 @@ class TelaAddLoRA(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaAddLoRA",
+            node_id="ZZTelaAddLoRA",
             display_name="Tela Add LoRA 🐑",
-            category="Mie/Tela",
+            category="ZZ/Tela",
             description="Select a LoRA to add another row. Choose none to remove a row or set strength to 0 to mute it.",
             inputs=[
                 io.Combo.Input("lora", options=lora_names()),
@@ -265,9 +265,9 @@ class TelaRender(TelaRuntimeNode):
     def define_schema(cls):
         checkpoints = checkpoint_names()
         return io.Schema(
-            node_id="MieTelaRender",
+            node_id="ZZTelaRender",
             display_name="Tela Render 🐑",
-            category="Mie/Tela",
+            category="ZZ/Tela",
             is_deprecated=True,
             description="Generate a MiniMax H3 video with the external Sfumato Tela runtime. Connect to Save Video.",
             not_idempotent=True,
