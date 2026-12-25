@@ -195,9 +195,9 @@ class TelaImage(TelaRuntimeNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaImage",
+            node_id="ZZTelaImage",
             display_name="Tela Image 🐑",
-            category="Mie/Tela",
+            category="ZZ/Tela",
             description=(
                 "Generate an image or edit a reference with MiniMax-H3-Image. "
                 "Connect the source as Picture 1 and describe what to change and keep. "
