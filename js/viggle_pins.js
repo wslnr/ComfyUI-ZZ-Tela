@@ -72,9 +72,9 @@ function setupPins(node) {
 }
 
 app.registerExtension({
-    name: "Mie.TelaVigglePins",
+    name: "ZZ.TelaVigglePins",
     beforeRegisterNodeDef(nodeType, nodeData) {
-        if (nodeData.name !== "MieTelaViggleOptions") return;
+        if (nodeData.name !== "ZZTelaViggleOptions") return;
         const created = nodeType.prototype.onNodeCreated;
         nodeType.prototype.onNodeCreated = function (...args) {
             const result = created?.apply(this, args);
