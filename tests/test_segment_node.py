@@ -37,14 +37,14 @@ class SegmentTest(unittest.TestCase):
             nodes = {n["id"]: n for n in graph["nodes"]}
             inputs = {(dst, nodes[dst]["inputs"][slot]["name"]): (src, port)
                       for _, src, port, dst, slot, _ in graph["links"]}
-            self.assertEqual(nodes[7]["type"], "MieTelaContinuationSettings")
+            self.assertEqual(nodes[7]["type"], "ZZTelaContinuationSettings")
             self.assertEqual(inputs[7, "samples"], (5, 0))
             # V9 can read named widget values instead of the positional array.
             self.assertIn("pika_h3_flex_fl2va", nodes[1]["widgets_values"][0])
             self.assertEqual(nodes[1]["widgets_values_named"]["lora"], nodes[1]["widgets_values"][0])
             video_vae = nodes[2]["widgets_values_named"]["video_vae"]
             self.assertIn("video_vae_int8_convrot", video_vae)
-            for model in (n for n in graph["nodes"] if n["type"] == "MieTelaH3Models"):
+            for model in (n for n in graph["nodes"] if n["type"] == "ZZTelaH3Models"):
                 self.assertEqual(model["widgets_values"][2], video_vae)
                 self.assertEqual(model["widgets_values_named"]["video_vae"], video_vae)
             self.assertEqual(nodes[51]["widgets_values"][0], video_vae)
@@ -92,7 +92,7 @@ class SegmentTest(unittest.TestCase):
 
     def test_contract(self):
         schema = segment.TelaSegmentSamplerV1.define_schema()
-        self.assertEqual(schema.node_id, "MieTelaSegmentSamplerV1")
+        self.assertEqual(schema.node_id, "ZZTelaSegmentSamplerV1")
         self.assertEqual([p["id"] for p in schema.outputs], ["video_latent", "audio", "av_latent", "render_calls"])
         self.assertFalse({"plan", "scene_id", "asset_collection", "scene_references"} &
                          {p["id"] for p in schema.inputs})
