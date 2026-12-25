@@ -1,6 +1,7 @@
 """Viggle Remake uses a source video followed by picture references."""
 
 import math
+import re
 
 from comfy_api.latest import io
 
@@ -103,8 +104,16 @@ class TelaViggleRemake(TelaRuntimeNode):
     def execute(cls, video, checkpoint, text_encoder, video_vae, audio_vae, task_type, prompt,
                 frames, seed, pins, knots, vram_budget, reference_images=None, runtime_options=None,
                 size="", size_mode=None, megapixels=0.5, width=960, height=544, output_frames=False):
-        # An externally wired size or an old API value must still reach Tela verbatim.
-        if not size.strip() and size_mode is not None:
+        # Preserve only valid legacy size strings. Older/custom workflows can contain
+        # the numeric placeholder "0"; it must not override the structured size controls.
+        size = str(size or "").strip()
+        if size and size != "0":
+            if not (re.fullmatch(r"(?:\\d+(?:\\.\\d+)?|\\.\\d+)mp", size, re.IGNORECASE)
+                    or re.fullmatch(r"\\d+x\\d+", size, re.IGNORECASE)):
+                raise ValueError(f"Invalid legacy Viggle size {size!r}; use Megapixels or Width x Height.")
+        else:
+            size = ""
+        if not size and size_mode is not None:
             if isinstance(size_mode, str):
                 size_mode = dict(size_mode=size_mode, megapixels=megapixels, width=width, height=height)
             size = viggle_size(video, size_mode)
