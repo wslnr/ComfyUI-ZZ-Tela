@@ -15,7 +15,7 @@ from .sampler_v2 import (SAME_SAMPLER, TelaModel, TelaOptions, refine_sampler_in
 class TelaRefVSRSettings(io.ComfyNode):
     @classmethod
     def define_schema(cls):
-        return settings_schema("MieTelaRefVSRSettings", "Tela RefVSR Settings", [
+        return settings_schema("ZZTelaRefVSRSettings", "Tela RefVSR Settings", [
             weight_input("upscale_model", "latent_upscale_models", "TaoMate RefVSR Upsampler"),
             io.Float.Input("scale", default=2.0, min=1.0, max=4.0, step=0.05),
             io.Float.Input("denoise", default=0.5, min=0.01, max=1.0, step=0.01),
@@ -38,7 +38,7 @@ class TelaRefVSRSettings(io.ComfyNode):
 class TelaVideoEncodingOptions(io.ComfyNode):
     @classmethod
     def define_schema(cls):
-        return settings_schema("MieTelaVideoEncodingOptions", "Tela Video Encoding Options", [
+        return settings_schema("ZZTelaVideoEncodingOptions", "Tela Video Encoding Options", [
             io.DynamicCombo.Input("codec", options=[
                 io.DynamicCombo.Option("auto", []),
                 io.DynamicCombo.Option("h264_nvenc", [io.Combo.Input("preset", default="p4",
@@ -58,7 +58,7 @@ class TelaRefVSRVideo(TelaRuntimeNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaRefVSRVideo", display_name="Tela RefVSR Video 🐑", category="Mie/Tela",
+            node_id="ZZTelaRefVSRVideo", display_name="Tela RefVSR Video 🐑", category="ZZ/Tela",
             description="Upscale an existing video with Ref2VA, the TaoMate adapter and RefVSR Settings.",
             inputs=[TelaModel.Input("model"), TelaOptions.Input("options"), io.Video.Input("video"),
                     io.String.Input("prompt", multiline=True),
