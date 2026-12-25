@@ -9,7 +9,7 @@ from .upscaler import TelaImageUpscaler, TelaVideoUpscaler
 from .viggle_node import TelaViggleRemake
 from .media_v2 import (
     TelaIdeogramOptions, TelaH3ImageOptions, TelaViggleOptions, TelaUpscalerOptions, TelaUpscalerOptionsV2,
-    TelaIdeogramImageV2, TelaH3ImageV2, TelaViggleRemakeV2, TelaImageUpscalerV2, TelaVideoUpscalerV2,
+    TelaIdeogramImageV2, TelaH3ImageV2, TelaViggleRemakeV2, TelaViggleRemakeV2ZZ, TelaImageUpscalerV2, TelaVideoUpscalerV2,
 )
 from .latent_node import TelaPikaLatent
 from .output_latent import TelaLoadLatentFromOutput
@@ -68,7 +68,7 @@ class TelaExtension(ComfyExtension):
                 TelaContinuationSettings, TelaNativeUpscaleSettings, TelaColorMatch, TelaH3Soft,
                 TelaIdeogramImage, TelaImageUpscaler, TelaVideoUpscaler, TelaViggleRemake,
                 TelaIdeogramOptions, TelaH3ImageOptions, TelaViggleOptions, TelaUpscalerOptions,
-                TelaIdeogramImageV2, TelaH3ImageV2, TelaViggleRemakeV2, TelaImageUpscalerV2, TelaVideoUpscalerV2,
+                TelaIdeogramImageV2, TelaH3ImageV2, TelaViggleRemakeV2, TelaViggleRemakeV2ZZ, TelaImageUpscalerV2, TelaVideoUpscalerV2,
                 TelaExtendSettings, TelaControlNetSettings]
 
 
