@@ -707,7 +707,7 @@ class TelaCheckRuntime(io.ComfyNode):
         return io.Schema(
             node_id="MieTelaCheckRuntime",
             display_name="Tela Check Runtime 🐑",
-            category="Mie/Tela",
+            category="ZZ/Tela",
             description="Check Tela, CUDA and media tools. Install missing FFmpeg tools from the panel.",
             is_output_node=True,
             outputs=[
