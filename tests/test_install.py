@@ -85,6 +85,7 @@ class RuntimeInstallTest(unittest.TestCase):
         self.assertIn("audio_lock", install.runtime_features("0.5.19", 5))
         self.assertNotIn("audio_lock", install.runtime_features("0.5.18", 5))
         self.assertIn("audio_lock", install.runtime_features("0.5.26", 5))
+        self.assertIn("audio_lock", install.runtime_features("0.5.27", 5))
         # --spark-reblock-reuse (upstream #286) first shipped in v0.5.20.
         self.assertIn("spark_reblock_reuse", install.runtime_features("0.5.20", 5))
         self.assertNotIn("spark_reblock_reuse", install.runtime_features("0.5.19", 5))
@@ -178,13 +179,13 @@ class RuntimeInstallTest(unittest.TestCase):
         with patch.object(sys, "platform", "win32"), patch("platform.machine", return_value="AMD64"):
             release = install.load_runtime_release(pathlib.Path(install.__file__).parent)
         self.assertEqual((release["version"], release["abi"], release["cuda"], release["name"]),
-                         ("v0.5.27-frames.1", 5, "cu134", "tela-windows-x86_64-cu134.zip"))
+                         ("v0.5.27", 5, "cu134", "tela-windows-x86_64-cu134.zip"))
         self.assertTrue(release["url"].startswith("https://github.com/wslnr/tela/releases/"))
         automatic = install.automatic_releases(release)
         self.assertEqual((automatic[0]["version"], automatic[0]["url"]),
-                         ("v0.5.27-frames.1", release["url"]))
-        self.assertEqual(install.version_key("v0.5.27-frames.1"), (0, 5, 27))
-        self.assertGreater(install.version_key("v0.5.27-frames.1"), install.version_key("v0.5.26"))
+                         ("v0.5.27", release["url"]))
+        self.assertEqual(install.version_key("v0.5.27"), (0, 5, 27))
+        self.assertGreater(install.version_key("v0.5.27"), install.version_key("v0.5.26"))
         self.assertEqual(len(automatic), 1)
         self.assertTrue(all(item["url"].startswith("https://github.com/wslnr/tela/releases/")
                             for item in automatic))
