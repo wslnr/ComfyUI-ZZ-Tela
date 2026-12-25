@@ -82,12 +82,12 @@ class StructuredInputTests(unittest.TestCase):
 
     def test_published_node_ids_keep_their_widget_layouts(self):
         for original, current, node_id, order in [
-            (sampler.TelaRuntimeSettings, sampler.TelaRuntimeSettingsV2, "MieTelaRuntimeSettings",
+            (sampler.TelaRuntimeSettings, sampler.TelaRuntimeSettingsV2, "ZZTelaRuntimeSettings",
              ["vram_budget", "custom_vram_budget", "attention_mode", "vae_tileshare", "residency_policy",
               "preload_codecs", "ram_budget", "gpu_limit", "refiner_residency", "options"]),
-            (sampler.TelaRef2VAFramePins, sampler.TelaRef2VAFramePinsV2, "MieTelaRef2VAFramePins",
+            (sampler.TelaRef2VAFramePins, sampler.TelaRef2VAFramePinsV2, "ZZTelaRef2VAFramePins",
              ["images", "frame_indices", "frame_pins"]),
-            (media.TelaUpscalerOptions, media.TelaUpscalerOptionsV2, "MieTelaUpscalerOptions",
+            (media.TelaUpscalerOptions, media.TelaUpscalerOptionsV2, "ZZTelaUpscalerOptions",
              ["upscaler", "decoder", "scale", "quant", "seed", "family", "options"]),
         ]:
             with self.subTest(node=node_id):
@@ -119,17 +119,17 @@ class StructuredInputTests(unittest.TestCase):
 
     def test_original_and_dynamic_size_prompts(self):
         for node, values, expected in [
-            ("MieTelaUpscalerOptions", {"family.batch": "0", "seed": "0", "scale": ""},
+            ("ZZTelaUpscalerOptions", {"family.batch": "0", "seed": "0", "scale": ""},
              {"family.batch": "0", "seed": "0", "scale": ""}),
-            ("MieTelaRef2VAFramePins", {"frame_indices": ["7", 0]}, {"frame_indices": ["7", 0]}),
-            ("MieTelaRuntimeSettings", {"custom_vram_budget": ["8", 0], "gpu_limit": "60%"},
+            ("ZZTelaRef2VAFramePins", {"frame_indices": ["7", 0]}, {"frame_indices": ["7", 0]}),
+            ("ZZTelaRuntimeSettings", {"custom_vram_budget": ["8", 0], "gpu_limit": "60%"},
              {"custom_vram_budget": ["8", 0], "gpu_limit": "60%"}),
-            ("MieTelaIdeogramImageV2", {"size_mode": "custom", "size_mode.width": 512, "size_mode.height": 768},
+            ("ZZTelaIdeogramImageV2", {"size_mode": "custom", "size_mode.width": 512, "size_mode.height": 768},
              {"size_mode": "custom", "width": 512, "height": 768}),
-            ("MieTelaIdeogramImageV2", {"size_mode": "match first picture"},
+            ("ZZTelaIdeogramImageV2", {"size_mode": "match first picture"},
              {"size_mode": "match first picture", "width": 1024, "height": 1024}),
-            ("MieTelaViggleRemakeV2", {"size": ["3", 0]}, {"size": ["3", 0]}),
-            ("MieTelaViggleRemakeV2", {"size_mode": "Megapixels", "size_mode.megapixels": .6},
+            ("ZZTelaViggleRemakeV2", {"size": ["3", 0]}, {"size": ["3", 0]}),
+            ("ZZTelaViggleRemakeV2", {"size_mode": "Megapixels", "size_mode.megapixels": .6},
              {"size": "", "size_mode": "Megapixels", "megapixels": .6}),
             ("OtherNode", {"seed": "0"}, {"seed": "0"}),
         ]:
