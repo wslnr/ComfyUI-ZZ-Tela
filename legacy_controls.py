@@ -16,7 +16,7 @@ def upgrade_prompt(data):
             if inputs["size_mode"] == "match first picture":
                 inputs.setdefault("width", 1024)
                 inputs.setdefault("height", 1024)
-        elif kind in ("ZZTelaViggleRemake", "ZZTelaViggleRemakeV2"):
+        elif kind in ("ZZTelaViggleRemake", "ZZTelaViggleRemakeV2", "ZZTelaViggleRemakeV2ZZ"):
             inputs.setdefault("size", "")
         else:
             continue
