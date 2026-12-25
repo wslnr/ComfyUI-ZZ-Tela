@@ -197,7 +197,7 @@ function previewChange(node, panel, event) {
     const decide = async action => {
         panel.confirm.disabled = panel.cancel.disabled = true;
         try {
-            const response = await api.fetchApi(`/mie/tela/check-runtime?action=${action}`, {
+            const response = await api.fetchApi(`/zz/tela/check-runtime?action=${action}`, {
                 method: "POST", headers: {"X-Mie-Tela-Token": event.token}, signal: AbortSignal.timeout(10000),
             });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -226,7 +226,7 @@ function downloadControl(node, panel, event) {
         button.textContent = "Cancelling…";
         panel.cancelError.textContent = "";
         try {
-            const response = await api.fetchApi("/mie/tela/check-runtime?action=cancel_download", {
+            const response = await api.fetchApi("/zz/tela/check-runtime?action=cancel_download", {
                 method: "POST", headers: {"X-Mie-Tela-Token": event.token}, signal: AbortSignal.timeout(10000),
             });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -308,7 +308,7 @@ async function chooseRuntimeBuild(node) {
     setState(node, "checking", "Checking CUDA builds");
     let result;
     try {
-        const response = await api.fetchApi("/mie/tela/check-runtime?action=builds", {
+        const response = await api.fetchApi("/zz/tela/check-runtime?action=builds", {
             method: "POST", signal: AbortSignal.timeout(10000),
         });
         if (!response.ok) throw new Error(`Runtime options returned HTTP ${response.status}.`);
@@ -388,7 +388,7 @@ async function checkRuntime(node, action = "check", build, file) {
         watch();
         const query = new URLSearchParams({action});
         if (build) query.set("cuda", build);
-        const url = `/mie/tela/check-runtime?${query}`;
+        const url = `/zz/tela/check-runtime?${query}`;
         const options = {method: "POST", signal: controller.signal};
         if (["archive", "pick", "disconnect", "media_install", "media_archive"].includes(action)) options.headers = {"X-Mie-Tela-Local": "1"};
         if (file) options.body = file;
