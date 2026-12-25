@@ -50,7 +50,7 @@ class SettingsNodeTests(unittest.TestCase):
     def test_schema_matches_sibling_settings_nodes(self):
         schema = control.TelaControlNetSettings.define_schema()
         self.assertEqual((schema.node_id, schema.display_name, schema.category),
-                         ("MieTelaControlNetSettings", "Tela ControlNet Settings 🐑", v2.SETTINGS))
+                         ("ZZTelaControlNetSettings", "Tela ControlNet Settings 🐑", v2.SETTINGS))
         self.assertEqual([item.id for item in schema.inputs], ["control", "model", "strength", "start", "end", "options"])
         by_id = {item.id: item for item in schema.inputs}
         self.assertEqual(by_id["model"]["options"], [control.NO_CONTROLNET])
