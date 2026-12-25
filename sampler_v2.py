@@ -23,7 +23,7 @@ FL2VAReferences = io.Custom("MIE_TELA_FL2VA_REFERENCES")
 Ref2VAReferences = io.Custom("MIE_TELA_REF2VA_REFERENCES")
 Ref2VAFramePins = io.Custom("MIE_TELA_REF2VA_FRAME_PINS")
 
-CATEGORY = "Mie/Tela"
+CATEGORY = "ZZ/Tela"
 SETTINGS = f"{CATEGORY}/Settings"
 DEFAULT_SAMPLING = dict(start_from="empty latent", sampler="euler", steps=6, denoise=1.0, seed=66, scheduler="default")
 
@@ -32,7 +32,7 @@ class TelaH3Models(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaH3Models", display_name="Tela H3 Models 🐑", category=CATEGORY,
+            node_id="ZZTelaH3Models", display_name="Tela H3 Models 🐑", category=CATEGORY,
             description="Choose the FL2VA or Ref2VA main model that matches the connected sampler, "
                         "a Qwen3-VL text encoder, and the separate H3 video and audio VAEs.",
             inputs=[*model_weight_inputs(show_model_types=True), TelaLoRAStack.Input("lora_stack", optional=True),
@@ -103,7 +103,7 @@ def runtime_values(settings):
 class TelaRuntimeSettings(ResidencyPolicyInput, io.ComfyNode):
     @classmethod
     def define_schema(cls):
-        schema = settings_schema("MieTelaRuntimeSettings", "Tela Runtime Settings", [
+        schema = settings_schema("ZZTelaRuntimeSettings", "Tela Runtime Settings", [
             io.Combo.Input("vram_budget", display_name="VRAM Budget", options=BASE_VRAM_BUDGETS + ["24gb", "32gb"],
                            default="auto"),
             io.String.Input("custom_vram_budget", display_name="Custom VRAM Budget", default="",
@@ -142,7 +142,7 @@ class TelaRuntimeSettings(ResidencyPolicyInput, io.ComfyNode):
 class TelaRuntimeSettingsV2(ResidencyPolicyInput, io.ComfyNode):
     @classmethod
     def define_schema(cls):
-        return settings_schema("MieTelaRuntimeSettingsV2", "Tela Runtime Settings", [
+        return settings_schema("ZZTelaRuntimeSettingsV2", "Tela Runtime Settings", [
             memory_input("vram_budget", VRAM_PRESETS, 12),
             io.Combo.Input("attention_mode", display_name="Attention", options=list(ATTENTION_MODES), default="default"),
             io.Boolean.Input("vae_tileshare", display_name="INT8 TileShare", default=False,
@@ -215,7 +215,7 @@ def refine_sampler_value(selection):
 class TelaNativeUpscaleSettings(io.ComfyNode):
     @classmethod
     def define_schema(cls):
-        return settings_schema("MieTelaNativeUpscaleSettings", "Tela Native Upscale Settings", [
+        return settings_schema("ZZTelaNativeUpscaleSettings", "Tela Native Upscale Settings", [
             io.Combo.Input("upscale_model", options=folder_paths.get_filename_list("latent_upscale_models") or [NO_UPSCALER]),
             io.Combo.Input("mode", options=NATIVE_UPSCALE_MODES, default="M+N",
                            tooltip="V2 empty latent only. M+N splits one schedule. Denoise finishes it before refinement. "
@@ -301,7 +301,7 @@ class TelaNativeUpscaleSettings(io.ComfyNode):
 class TelaWindowSettings(io.ComfyNode):
     @classmethod
     def define_schema(cls):
-        return settings_schema("MieTelaWindowSettings", "Tela Window Settings", [
+        return settings_schema("ZZTelaWindowSettings", "Tela Window Settings", [
             io.Boolean.Input("force_single_pass", display_name="Force Single Pass", default=False),
             io.Combo.Input("window_blend", display_name="Window Blend", options=["auto", "pin", "average", "warmup"],
                            default="auto"),
@@ -351,7 +351,7 @@ class TelaWindowSettings(io.ComfyNode):
 class TelaSpectralSettings(io.ComfyNode):
     @classmethod
     def define_schema(cls):
-        return settings_schema("MieTelaSpectralSettings", "Tela Spectral Settings", [
+        return settings_schema("ZZTelaSpectralSettings", "Tela Spectral Settings", [
             io.Combo.Input("mode", options=["on", "fixed", "off", "speed", "speed fixed"], default="on",
                            tooltip="Speed also scales dense references on coarse steps (Tela v0.5.24+)."),
             io.Float.Input("delta", default=0.01, min=0.000001, max=0.999999, step=0.001,
@@ -381,7 +381,7 @@ class TelaSpectralSettings(io.ComfyNode):
 class TelaStepCacheSettings(io.ComfyNode):
     @classmethod
     def define_schema(cls):
-        return settings_schema("MieTelaStepCacheSettings", "Tela Step Cache Settings", [
+        return settings_schema("ZZTelaStepCacheSettings", "Tela Step Cache Settings", [
             io.Combo.Input("step_cache", options=["liteca", "off", "reuse", "tea", "taylor", "reuse+tea", "reuse+taylor"],
                            tooltip="LiteCa requires Tela v0.5.24+ and targets deterministic H3 samplers "
                                    "such as Euler with 10+ steps. "
@@ -396,7 +396,7 @@ class TelaStepCacheSettings(io.ComfyNode):
 class TelaGuidanceSettings(io.ComfyNode):
     @classmethod
     def define_schema(cls):
-        return settings_schema("MieTelaGuidanceSettings", "Tela Guidance Settings", [
+        return settings_schema("ZZTelaGuidanceSettings", "Tela Guidance Settings", [
             io.Float.Input("cfg", display_name="CFG", default=1.0, min=0.0, max=20.0, step=0.1),
             io.String.Input("negative_prompt", display_name="Negative Prompt", default="", multiline=True),
             io.String.Input("guidance", display_name="Guidance", default="linear",
@@ -414,7 +414,7 @@ class TelaGuidanceSettings(io.ComfyNode):
 class TelaPreviewSettings(io.ComfyNode):
     @classmethod
     def define_schema(cls):
-        return settings_schema("MieTelaPreviewSettings", "Tela Preview Settings", [
+        return settings_schema("ZZTelaPreviewSettings", "Tela Preview Settings", [
             io.Boolean.Input("live_preview", display_name="Live Preview", default=False,
                              tooltip="Preview H3 Image V2 or empty-latent video sampling. Stills ignore Frames and Playback FPS."),
             io.Float.Input("preview_interval", display_name="Refresh Interval (s)",
@@ -450,7 +450,7 @@ class TelaFL2VAReferences(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaFL2VAReferences", display_name="Tela FL2VA References 🐑", category=CATEGORY,
+            node_id="ZZTelaFL2VAReferences", display_name="Tela FL2VA References 🐑", category=CATEGORY,
             inputs=[
                 io.Image.Input("first_frame", optional=True, display_name="First Frame"),
                 io.Image.Input("last_frame", optional=True, display_name="Last Frame"),
@@ -479,7 +479,7 @@ class TelaPrepareContinuation(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaPrepareContinuation", display_name="Tela Prepare Continuation 🐑", category=CATEGORY,
+            node_id="ZZTelaPrepareContinuation", display_name="Tela Prepare Continuation 🐑", category=CATEGORY,
             description="Lock the previous shot's video latent tail for input latent sampling. For refinement, use the previous refined shot and keep the upscaled target video.",
             inputs=[
                 io.Latent.Input("previous", tooltip="The immediately preceding shot's sampled Video or AV Latent."),
@@ -527,7 +527,7 @@ class TelaRef2VAFramePins(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaRef2VAFramePins", display_name="Tela Ref2VA Frame Pins 🐑", category=CATEGORY, is_deprecated=True,
+            node_id="ZZTelaRef2VAFramePins", display_name="Tela Ref2VA Frame Pins 🐑", category=CATEGORY, is_deprecated=True,
             inputs=[
                 io.Image.Input("images", display_name="Images"),
                 io.String.Input("frame_indices", display_name="Frame Indices", default="0",
@@ -553,7 +553,7 @@ class TelaRef2VAFramePinsV2(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaRef2VAFramePinsV2", display_name="Tela Ref2VA Frame Pins 🐑", category=CATEGORY,
+            node_id="ZZTelaRef2VAFramePinsV2", display_name="Tela Ref2VA Frame Pins 🐑", category=CATEGORY,
             inputs=[
                 io.Image.Input("images", display_name="Images"),
                 io.DynamicCombo.Input("frame_indices", display_name="Frame Indices", options=[
@@ -590,7 +590,7 @@ class TelaRef2VATailPins(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaRef2VATailPins", display_name="Tela Ref2VA Tail Pins 🐑", category=CATEGORY,
+            node_id="ZZTelaRef2VATailPins", display_name="Tela Ref2VA Tail Pins 🐑", category=CATEGORY,
             description="Pin the last N frames of one H3 segment to frames 0 through N-1 of the next.",
             inputs=[io.Image.Input("images"), io.Int.Input("overlap_frames", default=3, min=0, max=2147483647,
                     tooltip="Number of frames shared by the two segments. Use 0 for a plain cut.")],
@@ -611,7 +611,7 @@ class TelaJoinH3Segments(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaJoinH3Segments", display_name="Tela Join H3 Segments 🐑", category=CATEGORY,
+            node_id="ZZTelaJoinH3Segments", display_name="Tela Join H3 Segments 🐑", category=CATEGORY,
             description="Keep segment A and append segment B after its overlap, including matching 24 fps audio.",
             inputs=[io.Image.Input("images_a"), io.Audio.Input("audio_a"), io.Image.Input("images_b"),
                     io.Audio.Input("audio_b"), io.Int.Input("overlap_frames", force_input=True)],
@@ -652,7 +652,7 @@ class TelaRef2VAReferences(io.ComfyNode):
     @classmethod
     def define_schema(cls):
         return io.Schema(
-            node_id="MieTelaRef2VAReferences", display_name="Tela Ref2VA References 🐑", category=CATEGORY,
+            node_id="ZZTelaRef2VAReferences", display_name="Tela Ref2VA References 🐑", category=CATEGORY,
             is_deprecated=True,
             inputs=[*ref2va_inputs(accept_image_batches=True), additional_reference_audio_input(),
                     io.Audio.Input("source_audio", optional=True, display_name="Keep Audio"),
@@ -698,7 +698,7 @@ class TelaRef2VAReferencesV2(TelaRef2VAReferences):
     @classmethod
     def define_schema(cls):
         schema = super().define_schema()
-        schema.node_id = "MieTelaRef2VAReferencesV2"
+        schema.node_id = "ZZTelaRef2VAReferencesV2"
         schema.display_name = "Tela Ref2VA References V2 🐑"
         schema.is_deprecated = False
         schema.inputs.append(CanvasInput.Input("canvas", optional=True))
@@ -728,7 +728,7 @@ class TelaSamplerV2(TelaRuntimeNode):
         from comfy import samplers
 
         return io.Schema(
-            node_id=f"MieTela{cls.mode}SamplerV2", display_name=f"Tela {cls.mode} Sampler V2 🐑", category=CATEGORY,
+            node_id=f"ZZTela{cls.mode}SamplerV2", display_name=f"Tela {cls.mode} Sampler V2 🐑", category=CATEGORY,
             inputs=[
                 TelaModel.Input("model"),
                 io.String.Input("prompt", force_input=True),
