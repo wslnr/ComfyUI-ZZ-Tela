@@ -12,11 +12,11 @@ def upgrade_prompt(data):
         inputs = node.get("inputs")
         if not isinstance(inputs, dict) or "size_mode" not in inputs:
             continue
-        if kind == "MieTelaIdeogramImageV2":
+        if kind == "ZZTelaIdeogramImageV2":
             if inputs["size_mode"] == "match first picture":
                 inputs.setdefault("width", 1024)
                 inputs.setdefault("height", 1024)
-        elif kind in ("MieTelaViggleRemake", "MieTelaViggleRemakeV2"):
+        elif kind in ("ZZTelaViggleRemake", "ZZTelaViggleRemakeV2"):
             inputs.setdefault("size", "")
         else:
             continue
