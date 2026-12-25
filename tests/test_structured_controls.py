@@ -131,7 +131,7 @@ class StructuredInputTests(unittest.TestCase):
             "size_mode": "Match Source", "megapixels": 0.5, "width": 960, "height": 544,
         }), "640x352")
         self.assertEqual(viggle.viggle_size(Video(), {
-            "size_mode": "Custom", "megapixels": 0.5, "width": 1280, "height": 720,
+            "size_mode": "Custom", "megapixels": 0.5, "width": 1280, "height": 704,
         }), "1280x720")
         self.assertEqual(viggle.viggle_size(Video(), {
             "size_mode": "Tela Default", "megapixels": 0.5, "width": 960, "height": 544,
