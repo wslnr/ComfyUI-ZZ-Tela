@@ -14,7 +14,7 @@ class TelaTuningSettings(io.ComfyNode):
 
     @classmethod
     def define_schema(cls):
-        schema = settings_schema("MieTelaTuningSettings", "Tela Tuning Settings", [
+        schema = settings_schema("ZZTelaTuningSettings", "Tela Tuning Settings", [
             io.Combo.Input("cuda_graph", display_name="CUDA Graph", options=list(CUDA_GRAPH_MODES), default="default",
                            optional=True,
                            tooltip="Tela's --cuda-graph. auto lets Tela decide, on captures whenever the render allows "
